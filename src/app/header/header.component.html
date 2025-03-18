@@ -36,7 +36,7 @@
             <a [routerLink]="['/privacybeleid']">
                 <button mat-menu-item>Privacybeleid</button>
             </a>
-                <button mat-menu-item>Log uit</button>
+                <button mat-menu-item (click)="logOut()">Log uit</button>
         </mat-menu>
     </section>
     <!--User icon dropdown-->
