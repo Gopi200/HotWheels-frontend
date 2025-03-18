@@ -1,15 +1,4 @@
 <main>
-  <app-login></app-login>
-  <!-- <form>
-    <label for="email-input">Email: </label>
-    <input id="email-input" name="email" type="text" required>
-    <br/>
-    <label for="password-input">Password: </label>
-    <input id="password-input" name="password" type="text" required>
-    <br/>
-    <input type="submit">
-  </form> -->
+  <app-header *ngIf="!isLoginPage()" />
+  <router-outlet />
 </main>
-
-
-<router-outlet />
