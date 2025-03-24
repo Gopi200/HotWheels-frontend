@@ -1,42 +1,23 @@
 <mat-toolbar role="heading">
     <section id="header">
-        <a [routerLink]="['/']">
-            <button mat-button>Home</button>
-        </a>
-        <a [routerLink]="['/rit-registratie']">
-            <button mat-button>Rit registratie</button>
-        </a>
-        <a [routerLink]="['/auto-uitleen']">
-            <button mat-button>Auto uitleen</button>
-        </a>
-        <a [routerLink]="['/afdeling-statistieken']" *ngIf="role==='MANAGEMENT'">
-            <button mat-button>Afdeling statistieken</button>
-        </a>
+        <a [routerLink]="['/']" mat-button>Home</a>
+        <a [routerLink]="['/rit-registratie']" mat-button>Ritten historie</a>
+        <a [routerLink]="['/auto-uitleen']" mat-button>Auto uitleen</a>
+        <a [routerLink]="['/afdeling-statistieken']" *ngIf="role==='MANAGEMENT'" mat-button>Afdeling statistieken</a>
+
         <button mat-button [matMenuTriggerFor]="adminDropdown" *ngIf="role==='ADMIN'">Admin</button>
         <mat-menu #adminDropdown>
-            <a [routerLink]="['/admin/accounts']">
-                <button mat-menu-item>Account lijst</button>
-            </a>
-            <a [routerLink]="['/admin/autos']">
-                <button mat-menu-item>Auto lijst</button>
-            </a>
-            <a [routerLink]="['/admin/afdelingen']">
-                <button mat-menu-item>Afdeling lijst</button>
-            </a>
-            <a [routerLink]="['/admin/jaarrapportage']">
-                <button mat-menu-item>Jaar rapportage</button>
-            </a>
+            <a [routerLink]="['/admin/accounts']" mat-menu-item>Account lijst</a>
+            <a [routerLink]="['/admin/autos']" mat-menu-item>Auto lijst</a>
+            <a [routerLink]="['/admin/afdelingen']" mat-menu-item>Afdeling lijst</a>
+            <a [routerLink]="['/admin/jaarrapportage']" mat-menu-item>Jaar rapportage</a>
         </mat-menu>
 
         <button mat-icon-button [matMenuTriggerFor]="userDropdown"><mat-icon>account_circle</mat-icon></button>
         <mat-menu #userDropdown xPosition="before">
-            <a [routerLink]="['/verander-wachtwoord']">
-                <button mat-menu-item>Verander je wachtwoord</button>
-            </a>
-            <a [routerLink]="['/privacybeleid']">
-                <button mat-menu-item>Privacybeleid</button>
-            </a>
-                <button mat-menu-item (click)="logOut()">Log uit</button>
+            <a [routerLink]="['/verander-wachtwoord']" mat-menu-item>Verander je wachtwoord</a>
+            <a [routerLink]="['/privacybeleid']" mat-menu-item>Privacybeleid</a>
+            <button mat-menu-item (click)="logOut()">Log uit</button>
         </mat-menu>
     </section>
 </mat-toolbar>

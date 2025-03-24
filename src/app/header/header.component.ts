@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
     CommonModule,
   ],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css',
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
   protected role:string | null = sessionStorage.getItem("role");

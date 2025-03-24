@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet, HeaderComponent, CommonModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.scss'
 })
 export class AppComponent {
   title = 'hot-wheels';

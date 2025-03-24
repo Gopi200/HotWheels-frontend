@@ -61,8 +61,8 @@ describe('HeaderComponent', () => {
       expect(
         routes.find((route) => {
           return route.path === router.url.substring(1);
-        }) !== undefined
-      ).toBeTrue();
+        })
+      ).toBeTruthy();
     }
   });
 });
