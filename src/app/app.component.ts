@@ -1,13 +1,28 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { LoginComponent } from './login/login.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet, LoginComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+    selector: 'app-root',
+    imports: [RouterOutlet, CommonModule],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'hot-wheels';
+    title = 'hot-wheels';
+
+    constructor(private router: Router) {
+        this.checkForRole();
+    }
+
+    protected isLoginPage(): boolean {
+        return this.router.url === "/login";
+    }
+
+    private checkForRole() {
+        if (!sessionStorage.getItem("Role")) {
+            this.router.navigate(['/login']);
+        }
+    }
 }

@@ -1,11 +1,23 @@
-<form [formGroup]="loginForm" (submit)="submitLogin()">
-    <mat-form-field>
-        <mat-label>Email</mat-label>
-        <input matInput formControlName="email">
-    </mat-form-field>
-    <mat-form-field>
-        <mat-label>Password</mat-label>
-        <input matInput formControlName="password">
-    </mat-form-field>
-    <button type="submit" mat-button>Log in</button>
-</form>
+<section class="loginContainer">
+    <form [formGroup]="loginForm" (submit)="handleSubmitButton()">
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" required>
+            @if (!checkInput(loginForm.value.email)) {
+            <mat-error>{{"Voer je email in"}}</mat-error>
+            }
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Wachtwoord</mat-label>
+            <input matInput formControlName="password" [type]="hide() ? 'password' : 'text'" required>
+            <button type="button" mat-icon-button matSuffix (click)="clickEvent($event)"
+                [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide()">
+                <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            @if (!checkInput(loginForm.value.password)) {
+            <mat-error>{{"Voer je wachtwoord in"}}</mat-error>
+            }
+        </mat-form-field>
+        <button type="submit" mat-flat-button class="fullWidth">Login</button>
+    </form>
+</section>
