@@ -74,7 +74,7 @@ describe('LoginComponent', () => {
 
     it('should call submitLogin and handleResponse on valid input', async () => {
         // Test handleSubmitButton with valid input
-        const mockResponse = new ResponseData(200, 'ADMIN');
+        const mockResponse = new ResponseData(200, {role: 'ADMIN'});
         userServiceSpy.loginFetchRequest.and.returnValue(Promise.resolve(mockResponse));
 
         // Set form values indirectly
@@ -101,7 +101,7 @@ describe('LoginComponent', () => {
 
     it('should navigate to "/" on status 200', () => {
         // Test handleResponse for status 200
-        const response = new ResponseData(200, 'ADMIN');
+        const response = new ResponseData(200, {role: 'ADMIN'});
         component['handleResponse'](response);
 
         // Verify that navigation was called
@@ -110,7 +110,7 @@ describe('LoginComponent', () => {
 
     it('should show "Foute login gegevens" snackbar on status 401', () => {
         // Test handleResponse for status 400
-        const response = new ResponseData(401, 'Invalid email/password');
+        const response = new ResponseData(401, {role: 'Invalid email/password'});
         component['handleResponse'](response);
 
         // Verify that the snackbar was called with the correct message
@@ -122,7 +122,7 @@ describe('LoginComponent', () => {
 
     it('should show "Serverfout, kom later terug" snackbar on status 500', () => {
         // Test handleResponse for status 500
-        const response = new ResponseData(500, 'Internal Server Error');
+        const response = new ResponseData(500, {role: 'Internal Server Error'});
         component['handleResponse'](response);
 
         // Verify that the snackbar was called with the correct message
@@ -134,7 +134,7 @@ describe('LoginComponent', () => {
 
     it('should show "Een onbekende error is ontstaan" snackbar for unknown status', () => {
         // Test handleResponse for an unknown status
-        const response = new ResponseData(999, 'Unknown Error');
+        const response = new ResponseData(999, {role: 'Unknown Error'});
         component['handleResponse'](response);
 
         // Verify that the snackbar was called with the correct message

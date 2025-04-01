@@ -31,7 +31,7 @@ describe('UserService', () => {
     it('Should send a login request and return a ResponseData object', async () => {
         // Arrange: Create login data and mock response
         const loginData = new RequestLoginData('testuser@example.com', 'Password123');
-        const mockResponse = { status: 200, body: 'Login successful' };
+        const mockResponse = { status: 200, body: {role: 'Login successful'} };
 
         // Act: Call the loginFetchRequest method
         const promise = service.loginFetchRequest(loginData);
@@ -76,7 +76,7 @@ describe('UserService', () => {
     it('should map the response to a ResponseData object', async () => {
         // Arrange: Create login data and mock response
         const loginData = new RequestLoginData('testuser@example.com', 'Password123');
-        const mockResponse = { status: 200, body: 'Login successful' };
+        const mockResponse = { status: 200, body: {role: 'Login successful'} };
 
         // Act: Call the loginFetchRequest method
         const promise = service.loginFetchRequest(loginData);
