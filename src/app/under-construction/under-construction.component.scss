@@ -1,0 +1,28 @@
+:host {
+    height: 100%;
+}
+
+#underConstructionContainer {
+    display: block;
+    width: 500px;
+    height: 230px;
+    border-radius: 40px;
+    padding: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--mat-sys-surface-container-highest);
+
+    h2, p {
+        text-align: center;
+        margin-bottom: 50px;
+        scale: 200%;
+    }
+
+    a {
+        left: 50%;
+        transform: translate(-25%);
+        scale: 200%;
+    }
+}
