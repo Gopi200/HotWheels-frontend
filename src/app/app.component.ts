@@ -13,9 +13,17 @@ import { Router } from '@angular/router';
 export class AppComponent {
   title = 'hot-wheels';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    this.checkForRole();
+  }
 
   protected isLoginPage(): boolean {
     return this.router.url === "/login"
+  }
+
+  private checkForRole() {
+    if (!sessionStorage.getItem("Role")) {
+      this.router.navigate(['/login']);
+    }
   }
 }
