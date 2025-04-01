@@ -35,7 +35,7 @@ export class HeaderComponent {
   /**
    * Goes through all the steps required to properly log out a user
    */
-  protected async logOut():Promise<void> {
+  public async logOut():Promise<void> {
     await this.userService.logOut()
     this.deleteSessionIdCookie();
     sessionStorage.removeItem('Role');
