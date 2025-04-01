@@ -6,7 +6,6 @@ import { routes } from './app.routes';
 import { ErrorComponent } from './error/error.component';
 import { UnderConstructionComponent } from './under-construction/under-construction.component';
 
-
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -14,11 +13,11 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    it('should create the app', () => {
+        const fixture = TestBed.createComponent(AppComponent);
+        const app = fixture.componentInstance;
+        expect(app).toBeTruthy();
+    });
 
   it(`should have the 'hot-wheels' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
