@@ -16,5 +16,6 @@ export const routes: Routes = [
     { path: "admin/autos", component: UnderConstructionComponent},
     { path: "admin/afdelingen", component: UnderConstructionComponent},
     { path: "admin/jaarrapportage", component: UnderConstructionComponent},
+    { path: "in-aanmaak", component: UnderConstructionComponent},
     { path: "**", component: ErrorComponent}
 ];
