@@ -21,4 +21,13 @@ export class UserService {
                 });
         });
     }
+
+    /**
+     * Requests to delete the session
+     * @returns The response status
+     */
+    async logOut(): Promise<number> {
+        const response = await firstValueFrom(this.httpClient.delete("http://localhost:3002/session", {withCredentials: true, observe: "response", responseType:"text"}))
+        return response.status
+    }
 }
