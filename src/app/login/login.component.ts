@@ -59,7 +59,7 @@ export class LoginComponent {
 
     private handleResponse(response: ResponseData): void {
         if (response.statusCode === 200) {
-            sessionStorage.setItem("Role", response.body);
+            sessionStorage.setItem("Role", response.body.role);
             this.router.navigate(['/']);
         } else if (response.statusCode === 401) {
             this.matSnackBar.open('Foute login gegevens', 'Sluiten', { duration: 3000, verticalPosition: 'top' });
