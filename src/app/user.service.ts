@@ -7,7 +7,6 @@ import { firstValueFrom } from 'rxjs';
   providedIn: 'root',
 })
 export class UserService {
-  constructor(private httpClient: HttpClient) {}
 
     constructor(private httpClient: HttpClient) { }
 
