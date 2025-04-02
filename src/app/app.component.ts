@@ -17,19 +17,19 @@ export class AppComponent {
 		this.checkForRole();
 	}
 
-  /**
-   * Checks whether the current page is the login page.
-   * @returns Whether the current page is the login page
-   * @author Robin Walthuis
-   */
+	/**
+	 * Checks whether the current page is the login page.
+	 * @returns Whether the current page is the login page
+	 * @author Robin Walthuis
+	 */
 	protected isLoginPage(): boolean {
 		return this.router.url === "/login";
 	}
 
-  /**
-   * Redirects the user to the login page if the session storage does not contain a role.
-   * @author Finn Tigchelaar
-   */
+	/**
+	 * Redirects the user to the login page if the session storage does not contain a role.
+	 * @author Finn Tigchelaar
+	 */
 	private checkForRole(): void {
 		if (!sessionStorage.getItem("Role")) {
 			this.router.navigate(["/login"]);

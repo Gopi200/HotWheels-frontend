@@ -12,6 +12,7 @@ const config = {
 	arrowParens: "always",
 	endOfLine: "lf", // https://prettier.io/docs/options#end-of-line
 	embeddedLanguageFormatting: "off",
+	tabWidth: 4,
 
 	// HTML
 	bracketSameLine: false,

@@ -5,21 +5,20 @@ import { RouterModule } from "@angular/router";
 import { routes } from "../app.routes";
 
 describe("ErrorComponent", () => {
-  let component: ErrorComponent;
-  let fixture: ComponentFixture<ErrorComponent>;
+	let component: ErrorComponent;
+	let fixture: ComponentFixture<ErrorComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ErrorComponent, RouterModule.forRoot(routes)]
-    })
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [ErrorComponent, RouterModule.forRoot(routes)]
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(ErrorComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(ErrorComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it("should create", () => {
-    expect(component).toBeTruthy();
-  });
+	it("should create", () => {
+		expect(component).toBeTruthy();
+	});
 });

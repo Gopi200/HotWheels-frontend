@@ -65,7 +65,7 @@ describe("HeaderComponent", () => {
 
 	it("should delete session data on log out", async () => {
 		const userService: UserService = TestBed.inject(UserService);
-		spyOn<{sendLogOutRequest: () => void}>(userService as unknown as {sendLogOutRequest: () => void}, "sendLogOutRequest").and.stub();
+		spyOn<{ sendLogOutRequest: () => void }>(userService as unknown as { sendLogOutRequest: () => void }, "sendLogOutRequest").and.stub();
 		document.cookie = "sessionId=exists";
 		sessionStorage.setItem("Role", "exists");
 

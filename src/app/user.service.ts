@@ -9,12 +9,12 @@ import { firstValueFrom } from "rxjs";
 export class UserService {
 	public constructor(private httpClient: HttpClient) {}
 
-    /**
-     * Sends a request to log in to the back-end.
-     * @param loginData An object containing the email and the password of the user loggin in.
-     * @returns A ResponseData object containing a status code and a response body containing a role.
-     * @author Finn Tigchelaar
-     */
+	/**
+	 * Sends a request to log in to the back-end.
+	 * @param loginData An object containing the email and the password of the user loggin in.
+	 * @returns A ResponseData object containing a status code and a response body containing a role.
+	 * @author Finn Tigchelaar
+	 */
 	public async loginRequest(loginData: RequestLoginData): Promise<ResponseData> {
 		return new Promise<ResponseData>((resolve, _reject) => {
 			this.httpClient.post<ResponseInterface>("http://localhost:3002/login", loginData, { withCredentials: true, observe: "response" }).subscribe({
