@@ -10,7 +10,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "npx eslint --fix; npx prettier --write ./src/**/*.ts;"
   },
   "type":"module",
   "private": true,
