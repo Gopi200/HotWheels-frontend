@@ -4,10 +4,14 @@ export class RequestLoginData {
 
 export class ResponseData {
     statusCode: number;
-    body: string;
+    body: ResponseInterface;
 
-    public constructor(statusCode: number, body: string) {
+    public constructor(statusCode: number, body: ResponseInterface) {
         this.statusCode = statusCode;
         this.body = body;
     }
+}
+
+export interface ResponseInterface {
+    role: string;
 }

@@ -1,3 +1,4 @@
 <main>
-    <router-outlet />
+  <app-header *ngIf="!isLoginPage()" />
+  <router-outlet />
 </main>
