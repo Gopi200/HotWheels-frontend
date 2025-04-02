@@ -1,8 +1,8 @@
-import { Routes } from '@angular/router';
-import { LoginComponent } from './login/login.component';
-import { UnderConstructionComponent } from './under-construction/under-construction.component';
-import { ErrorComponent } from './error/error.component';
-import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { Routes } from "@angular/router";
+import { LoginComponent } from "./login/login.component";
+import { UnderConstructionComponent } from "./under-construction/under-construction.component";
+import { ErrorComponent } from "./error/error.component";
+import { PrivacyPolicyComponent } from "./privacy-policy/privacy-policy.component";
 
 export const routes: Routes = [
     { path: "login", component: LoginComponent },

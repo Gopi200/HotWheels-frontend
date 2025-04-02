@@ -1,10 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ErrorComponent } from './error.component';
-import { RouterModule } from '@angular/router';
-import { routes } from '../app.routes';
+import { ErrorComponent } from "./error.component";
+import { RouterModule } from "@angular/router";
+import { routes } from "../app.routes";
 
-describe('ErrorComponent', () => {
+describe("ErrorComponent", () => {
   let component: ErrorComponent;
   let fixture: ComponentFixture<ErrorComponent>;
 
@@ -19,7 +19,7 @@ describe('ErrorComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

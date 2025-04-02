@@ -3,8 +3,8 @@ export class RequestLoginData {
 }
 
 export class ResponseData {
-    statusCode: number;
-    body: ResponseInterface;
+    public statusCode: number;
+    public body: ResponseInterface;
 
     public constructor(statusCode: number, body: ResponseInterface) {
         this.statusCode = statusCode;

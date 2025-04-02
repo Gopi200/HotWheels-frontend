@@ -1,72 +1,110 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { UserService } from '../user.service';
-import { RequestLoginData, ResponseData } from '../userdata.model';
-import { Router } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { ChangeDetectionStrategy, Component, inject, signal, WritableSignal } from "@angular/core";
+import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { UserService } from "../user.service";
+import { RequestLoginData, ResponseData } from "../userdata.model";
+import { Router } from "@angular/router";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
-    selector: 'app-login',
+    selector: "app-login",
     imports: [MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule, MatIconModule],
-    templateUrl: './login.component.html',
-    styleUrl: './login.component.scss',
+    templateUrl: "./login.component.html",
+    styleUrl: "./login.component.scss",
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent {
-    loginService: UserService = inject(UserService);
-    hide = signal(true);
+    private loginService: UserService = inject(UserService);
+    public hide: WritableSignal<boolean> = signal(true);
 
-    constructor(private router: Router, private matSnackBar: MatSnackBar) { }
+    public constructor(private router: Router, private matSnackBar: MatSnackBar) { }
 
     private _loginForm = new FormGroup({
         email: new FormControl(),
         password: new FormControl()
     });
-    protected get loginForm() {
+
+    /**
+     * Gets the login form.
+     * @returns The form group used for logging in.
+     * @author Finn Tigchelaar
+     */
+    public get loginForm(): FormGroup<{email: FormControl, password: FormControl}> {
         return this._loginForm;
     }
-    protected set loginForm(value) {
+
+    /**
+     * Sets the login form.
+     * @author Finn Tigchelaar
+     */
+    private set loginForm(value) {
         this._loginForm = value;
     }
 
-    clickEvent(event: MouseEvent) {
+    /**
+     * Toggles whether to hide or show the password.
+     * @param event The mouse event of clicking  the button
+     * @author Finn Tigchelaar
+     */
+    public clickEvent(event: MouseEvent): void {
         this.hide.set(!this.hide());
         event.stopPropagation();
     }
 
+    /**
+     * Gets and checks the inputs in the login form.
+     * @author Finn Tigchelaar
+     */
     public async handleSubmitButton(): Promise<void> {
-        const _email = this.loginForm.value.email;
-        const _password = this.loginForm.value.password;
+        const email: string = this.loginForm.value.email;
+        const password: string = this.loginForm.value.password;
 
-        if (this.checkInput(_email) && this.checkInput(_password)) {
-            const response: ResponseData = await this.submitLogin(_email, _password);
+        if (this.checkInput(email) && this.checkInput(password)) {
+            const response: ResponseData = await this.submitLogin(email, password);
             this.handleResponse(response);
         }
     }
 
+    /**
+     * Checks whether the input isn't empty.
+     * @param value The value to be checked on
+     * @returns Whether the input was empty
+     * @author Finn Tigchelaar
+     */
     public checkInput(value: string): boolean {
         return value?.trim().length > 0;
     }
 
-    private async submitLogin(_email: string, _password: string): Promise<ResponseData> {
-        const loginData: RequestLoginData = new RequestLoginData(_email, _password);
-        return await this.loginService.loginFetchRequest(loginData);
+    /**
+     * Formats the login data and submits a login request to the back-end.
+     * @param email The email to be sent to the back-end.
+     * @param password The password to be sent to the back-end
+     * @returns The respnse of the back-end containing the role of the user
+     * @author Finn Tigchelaar
+     */
+    private async submitLogin(email: string, password: string): Promise<ResponseData> {
+        const loginData: RequestLoginData = new RequestLoginData(email, password);
+        return await this.loginService.loginRequest(loginData);
     }
 
+    /**
+     * Either opens a snackbar or sets the role of the user and redirects them to the home page depending on the response.
+     * @param response The response to the login request as received from the back-end
+     * @author Finn Tigchelaar
+     */
     private handleResponse(response: ResponseData): void {
         if (response.statusCode === 200) {
             sessionStorage.setItem("Role", response.body.role);
-            this.router.navigate(['/']);
+            this.router.navigate(["/"]);
         } else if (response.statusCode === 401) {
-            this.matSnackBar.open('Foute login gegevens', 'Sluiten', { duration: 3000, verticalPosition: 'top' });
+            this.matSnackBar.open("Foute login gegevens", "Sluiten", { duration: 3000, verticalPosition: "top" });
         } else if (response.statusCode === 500) {
-            this.matSnackBar.open('Serverfout, kom later terug', 'Sluiten', { duration: 3000, verticalPosition: 'top' });
+            this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
         } else {
-            this.matSnackBar.open('Een onbekende error is ontstaan', 'Sluiten', { duration: 3000, verticalPosition: 'top' });
+            this.matSnackBar.open("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
         }
     }
 }
