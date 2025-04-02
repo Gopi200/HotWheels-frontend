@@ -21,9 +21,9 @@ import { UserService } from '../user.service';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  protected role:string | null = sessionStorage.getItem("Role");
+  protected role: string | null = sessionStorage.getItem("Role");
 
-  public constructor(private userService: UserService, private router: Router) {}
+  public constructor(private userService: UserService, private router: Router) { }
 
   /**
    * Sets the session id cookie to be expired
@@ -35,8 +35,10 @@ export class HeaderComponent {
   /**
    * Goes through all the steps required to properly log out a user
    */
-  public async logOut():Promise<void> {
-    await this.userService.logOut()
+  public async logOut(): Promise<void> {
+    try {
+      await this.userService.logOut()
+    } catch { }
     this.deleteSessionIdCookie();
     sessionStorage.removeItem('Role');
     this.router.navigate(["/login"])
