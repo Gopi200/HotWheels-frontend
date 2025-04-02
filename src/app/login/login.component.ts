@@ -25,7 +25,7 @@ export class LoginComponent {
 		private matSnackBar: MatSnackBar
 	) {}
 
-	private _loginForm = new FormGroup({
+	private _loginForm: FormGroup<{ email: FormControl; password: FormControl }> = new FormGroup<{ email: FormControl; password: FormControl }>({
 		email: new FormControl(),
 		password: new FormControl()
 	});

@@ -60,7 +60,9 @@ export default pluginTs.config(
       "@typescript-eslint/typedef": [
         "warn",
         {
-          "variableDeclaration": true
+          "variableDeclaration": true,
+          "memberVariableDeclaration": true,
+          "propertyDeclaration": true
         }
       ],
       "@typescript-eslint/no-empty-function": [
