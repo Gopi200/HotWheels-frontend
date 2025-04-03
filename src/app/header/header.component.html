@@ -7,7 +7,7 @@
 
         <button mat-button [matMenuTriggerFor]="adminDropdown" *ngIf="role==='ADMIN'">Admin</button>
         <mat-menu #adminDropdown>
-            <a [routerLink]="['/admin/accounts']" mat-menu-item>Account lijst</a>
+            <a [routerLink]="['/admin/accountlijst']" mat-menu-item>Account lijst</a>
             <a [routerLink]="['/admin/autos']" mat-menu-item>Auto lijst</a>
             <a [routerLink]="['/admin/afdelingen']" mat-menu-item>Afdeling lijst</a>
             <a [routerLink]="['/admin/jaarrapportage']" mat-menu-item>Jaar rapportage</a>

@@ -15,7 +15,7 @@ export class AccountListDataSource implements DataSource<AccountListInterface> {
         this.UserService.getAccountSubject().complete();
     }
 
-    public loadCars(pageNumber: number, pageSize: number) {
+    public loadAccounts(pageNumber: number, pageSize: number) {
         this.UserService.updateAccounts(pageNumber, pageSize);
     }
 }

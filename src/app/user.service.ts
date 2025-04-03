@@ -17,15 +17,20 @@ export class UserService {
     constructor(private httpClient: HttpClient) { }
 
     async loginFetchRequest(loginData: RequestLoginData): Promise<ResponseData> {
-        return new Promise<ResponseData>((resolve, reject) => {
-            this.httpClient.post<ResponseInterface>('http://localhost:3002/login', loginData, { withCredentials: true, observe: "response" })
-                .subscribe({
-                    next: (response) => {
-                        resolve(new ResponseData(response.status, response.body as ResponseInterface));
+        try {
+            const response = await firstValueFrom(
+                this.httpClient.post<ResponseInterface>(
+                    'http://localhost:3002/login',
+                    loginData,
+                    {
+                        withCredentials: true,
+                        observe: "response"
                     },
-                    error: (error) => { resolve(new ResponseData(error.status, error.error as ResponseInterface)); }
-                });
-        });
+                ));
+            return new ResponseData(response.status, response.body!);
+        } catch (error: any) {
+            return new ResponseData(error.status, error.body!);
+        }
     }
 
     /**
@@ -80,19 +85,16 @@ export class UserService {
 
     public async getAccountAmount(): Promise<number> {
         if (this.accountAmount === -1) {
-            this.accountAmount = await new Promise<number>((resolve, reject) => {
-                this.httpClient
-                    .get<{ accountAmount: number; }>(
-                        'http://localhost:3002/accountlist/amount',
-                        {
-                            withCredentials: true,
-                        }
-                    )
-                    .subscribe((res) => {
-                        resolve(res.accountAmount);
-                    });
-            });
-        }
+            const response = await firstValueFrom(
+                this.httpClient.get<{ count: number; }>(
+                    'http://localhost:3002/accountlist/amount',
+                    {
+                        withCredentials: true,
+                    }
+                )
+            );
+            this.accountAmount = response.count;
+        };
         return this.accountAmount;
     }
 }
