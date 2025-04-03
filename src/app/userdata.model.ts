@@ -1,7 +1,7 @@
 export class RequestLoginData {
 	public constructor(
-		private _email: string,
-		private _password: string
+		private email: string,
+		private password: string
 	) {}
 }
 
