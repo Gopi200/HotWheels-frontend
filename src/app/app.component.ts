@@ -15,6 +15,7 @@ export class AppComponent {
 
 	public constructor(private router: Router) {
 		this.checkForRole();
+		this.checkForSessionId();
 	}
 
 	/**
@@ -34,5 +35,21 @@ export class AppComponent {
 		if (!sessionStorage.getItem("Role")) {
 			this.router.navigate(["/login"]);
 		}
+	}
+
+	/**
+	 * Redirects the user to the login page if the cookies do not contain a session id.
+	 * @author Robin Walthuis
+	 */
+	private checkForSessionId(): void {
+		const cookies: string[] = document.cookie.split(";");
+		cookies.forEach((cookie) => {
+			const splitCookie: string[] = cookie.trim().split("=");
+
+			if (splitCookie[0] === "sessionId") {
+				return;
+			}
+		});
+		this.router.navigate(["/login"]);
 	}
 }
