@@ -1,0 +1,24 @@
+<section id="statisticsSection">
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Jouw gereden afstand dit jaar</mat-card-title>
+            <mat-card-subtitle></mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <mat-divider></mat-divider>
+            <p [innerText]="distance + ' KM'"></p>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Jouw totale uitstoot dit jaar</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <mat-divider></mat-divider>
+            <p [innerText]="emission + ' KG CO2'"></p>
+        </mat-card-content>
+    </mat-card>
+</section>
+
+<section id="tableSection"></section>
