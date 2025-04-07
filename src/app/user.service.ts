@@ -1,100 +1,50 @@
-import { Injectable } from '@angular/core';
-import { RequestLoginData, ResponseData, ResponseInterface } from './userdata.model';
-import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, firstValueFrom } from 'rxjs';
-import { AccountListInterface } from './accountlist';
+import { Injectable } from "@angular/core";
+import { RequestLoginData, ResponseData, ResponseInterface } from "./userdata.model";
+import { HttpResponse } from "@angular/common/http";
+import { RequestHandlerService } from "./request-handler.service";
 
 @Injectable({
-    providedIn: 'root'
+    providedIn: "root"
 })
 export class UserService {
-    private accounts: AccountListInterface[] = [];
-    private accountSetLength = 50;
-    private accountAmount: number = -1;
-    private accountSubject = new BehaviorSubject<AccountListInterface[]>([]);
+    public constructor(private requestHandlerService: RequestHandlerService) { }
 
-
-    constructor(private httpClient: HttpClient) { }
-
-    async loginFetchRequest(loginData: RequestLoginData): Promise<ResponseData> {
-        try {
-            const response = await firstValueFrom(
-                this.httpClient.post<ResponseInterface>(
-                    'http://localhost:3002/login',
-                    loginData,
-                    {
-                        withCredentials: true,
-                        observe: "response"
-                    },
-                ));
-            return new ResponseData(response.status, response.body!);
-        } catch (error: any) {
-            return new ResponseData(error.status, error.body!);
-        }
+    /**
+     * Sends a request to log in to the back-end.
+     * @param loginData An object containing the email and the password of the user loggin in.
+     * @returns A ResponseData object containing a status code and a response body containing a role.
+     * @author Finn Tigchelaar
+     */
+    public async loginRequest(loginData: RequestLoginData): Promise<ResponseData> {
+        const response: HttpResponse<ResponseInterface> = await this.requestHandlerService.fetch("/login", "POST", { body: loginData });
+        return new ResponseData(response.status, response.body!);
     }
 
     /**
-     * Requests to delete the session
-     * @returns The response status
+     * Sets the session id cookie to be expired.
+     * @author Robin Walthuis
      */
-    async logOut(): Promise<number> {
-        const response = await firstValueFrom(this.httpClient.delete("http://localhost:3002/session", { withCredentials: true, observe: "response", responseType: "text" }));
+    private deleteSessionIdCookie(): void {
+        document.cookie = "sessionId=; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    }
+
+    /**
+     * Goes through all the steps required to properly log out a user.
+     * @author Robin Walthuis
+     */
+    public async logOut(): Promise<void> {
+        await this.sendLogOutRequest();
+        this.deleteSessionIdCookie();
+        sessionStorage.removeItem("Role");
+    }
+
+    /**
+     * Requests to delete the session.
+     * @returns The response status
+     * @author Robin Walthuis
+     */
+    private async sendLogOutRequest(): Promise<number> {
+        const response: HttpResponse<string> = await this.requestHandlerService.fetch("/session", "DELETE");
         return response.status;
-    }
-
-    private async getAccountHistory(pageNumber: number, pageSize: number): Promise<void> {
-        while (
-            (pageNumber + 2) * pageSize > this.accounts.length &&
-            this.accounts.length < this.accountAmount
-        ) {
-            const setNumber = Math.floor(this.accounts.length / this.accountSetLength);
-            const response = await firstValueFrom(
-                this.httpClient.get<AccountListInterface[]>(
-                    `http://localhost:3002/accountlist/${setNumber}`,
-                    {
-                        withCredentials: true,
-                    }
-                )
-            );
-            response.forEach((accountData) => {
-                this.accounts.push({
-                    firstname: accountData.firstname,
-                    lastname: accountData.lastname,
-                    email: accountData.email,
-                    department: accountData.department,
-                    role: accountData.role
-                });
-            });
-        }
-    }
-
-    public async updateAccounts(
-        pageNumber: number,
-        pageSize: number
-    ): Promise<void> {
-        await this.getAccountHistory(pageNumber, pageSize);
-
-        this.accountSubject.next(
-            this.accounts.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize)
-        );
-    }
-
-    public getAccountSubject(): BehaviorSubject<AccountListInterface[]> {
-        return this.accountSubject;
-    }
-
-    public async getAccountAmount(): Promise<number> {
-        if (this.accountAmount === -1) {
-            const response = await firstValueFrom(
-                this.httpClient.get<{ count: number; }>(
-                    'http://localhost:3002/accountlist/amount',
-                    {
-                        withCredentials: true,
-                    }
-                )
-            );
-            this.accountAmount = response.count;
-        };
-        return this.accountAmount;
     }
 }
