@@ -1,18 +1,22 @@
-import { Injectable } from '@angular/core';
-import { DepartmentListData, ResponseDepartmentData} from './department-list';
-import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { DepartmentListData} from "./department-list";
+import { HttpClient } from "@angular/common/http";
+import { firstValueFrom } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root"
 })
 export class DepartmentListService {
   private departmentName: DepartmentListData[] = [];
 
-  constructor(private httpClient: HttpClient) { }
+  public constructor(private httpClient: HttpClient) { }
 
-  async departmentListFetchrequest(): Promise<DepartmentListData[]> {
-    const response = await firstValueFrom(
+ /**
+  * @returns response.map
+  * @author Noah Benabdallah
+  */
+  public async departmentListFetchrequest(): Promise<DepartmentListData[]> {
+    const response: DepartmentListData[] = await firstValueFrom(
       this.httpClient.get<DepartmentListData[]>(
         `http://localhost:3002/admin/department-list`,
         {
@@ -20,11 +24,6 @@ export class DepartmentListService {
         }
       )
     );
-    // response.forEach((departmentData) => {
-    //   this.departmentName.push({
-    //     name: departmentData.name
-    //   });
-    // });
     return response.map(departmentData => ({
       name: departmentData.name
     }));

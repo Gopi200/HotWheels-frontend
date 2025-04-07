@@ -3,7 +3,7 @@ export interface DepartmentListData{
 }
 
 export class ResponseDepartmentData{
-    name: string;
+    protected name: string;
 
     public constructor(name: string) {
         this.name = name;
