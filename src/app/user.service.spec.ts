@@ -11,7 +11,7 @@ describe("UserService", () => {
 	beforeEach(() => {
 		// Configure the testing module with the UserService and HTTP testing utilities
 		TestBed.configureTestingModule({
-			providers: [UserService, provideHttpClient(), provideHttpClientTesting()]
+			providers: [provideHttpClient(), provideHttpClientTesting()]
 		});
 		// Inject the UserService and HttpTestingController for use in tests
 		service = TestBed.inject(UserService);
@@ -39,7 +39,7 @@ describe("UserService", () => {
 		// Assert: Verify the HTTP request details
 		const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
 		expect(req.request.method).toBe("POST"); // Ensure the HTTP method is POST
-		expect(req.request.body).toEqual(jasmine.objectContaining({ _email: "testuser@example.com", _password: "Password123" })); // Check the request body
+		expect(req.request.body).toEqual(jasmine.objectContaining({ email: "testuser@example.com", password: "Password123" })); // Check the request body
 
 		// Simulate a successful response
 		req.flush(mockResponse.body, { status: mockResponse.statusCode, statusText: "OK" });

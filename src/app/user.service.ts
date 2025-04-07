@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { RequestLoginData, ResponseData, ResponseInterface } from "./userdata.model";
-import { HttpClient, HttpErrorResponse, HttpResponse } from "@angular/common/http";
-import { firstValueFrom } from "rxjs";
+import { HttpResponse } from "@angular/common/http";
+import { RequestHandlerService } from "./request-handler.service";
 
 @Injectable({
 	providedIn: "root"
 })
 export class UserService {
-	public constructor(private httpClient: HttpClient) {}
+	public constructor(private requestHandlerService: RequestHandlerService) {}
 
 	/**
 	 * Sends a request to log in to the back-end.
@@ -16,16 +16,8 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async loginRequest(loginData: RequestLoginData): Promise<ResponseData> {
-		return new Promise<ResponseData>((resolve, _reject) => {
-			this.httpClient.post<ResponseInterface>("http://localhost:3002/login", loginData, { withCredentials: true, observe: "response" }).subscribe({
-				next: (response) => {
-					resolve(new ResponseData(response.status, response.body as ResponseInterface));
-				},
-				error: (error) => {
-					resolve(new ResponseData(error.status, error.error as ResponseInterface));
-				}
-			});
-		});
+		const response: HttpResponse<ResponseInterface> = await this.requestHandlerService.fetch("/login", "POST", { body: loginData });
+		return new ResponseData(response.status, response.body!);
 	}
 
 	/**
@@ -52,11 +44,7 @@ export class UserService {
 	 * @author Robin Walthuis
 	 */
 	private async sendLogOutRequest(): Promise<number> {
-		try {
-			const response: HttpResponse<string> = await firstValueFrom(this.httpClient.delete("http://localhost:3002/session", { withCredentials: true, observe: "response", responseType: "text" }));
-			return response.status;
-		} catch (error) {
-			return (error as HttpErrorResponse).status;
-		}
+		const response: HttpResponse<string> = await this.requestHandlerService.fetch("/session", "DELETE");
+		return response.status;
 	}
 }
