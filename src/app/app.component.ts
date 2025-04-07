@@ -1,29 +1,55 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './header/header.component';
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Component } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
+import { HeaderComponent } from "./header/header.component";
+import { CommonModule } from "@angular/common";
+import { Router } from "@angular/router";
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, CommonModule],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+	selector: "app-root",
+	imports: [RouterOutlet, HeaderComponent, CommonModule],
+	templateUrl: "./app.component.html",
+	styleUrl: "./app.component.scss"
 })
 export class AppComponent {
-  title = 'hot-wheels';
+	public title: string = "hot-wheels";
 
-  constructor(private router: Router) {
-    this.checkForRole();
-  }
+	public constructor(private router: Router) {
+		this.checkForRole();
+		this.checkForSessionId();
+	}
 
-  protected isLoginPage(): boolean {
-    return this.router.url === "/login"
-  }
+	/**
+	 * Checks whether the current page is the login page.
+	 * @returns Whether the current page is the login page
+	 * @author Robin Walthuis
+	 */
+	protected isLoginPage(): boolean {
+		return this.router.url === "/login";
+	}
 
-  private checkForRole() {
-    if (!sessionStorage.getItem("Role")) {
-      this.router.navigate(['/login']);
-    }
-  }
+	/**
+	 * Redirects the user to the login page if the session storage does not contain a role.
+	 * @author Finn Tigchelaar
+	 */
+	private checkForRole(): void {
+		if (!sessionStorage.getItem("Role")) {
+			this.router.navigate(["/login"]);
+		}
+	}
+
+	/**
+	 * Redirects the user to the login page if the cookies do not contain a session id.
+	 * @author Robin Walthuis
+	 */
+	private checkForSessionId(): void {
+		const cookies: string[] = document.cookie.split(";");
+		cookies.forEach((cookie) => {
+			const splitCookie: string[] = cookie.trim().split("=");
+
+			if (splitCookie[0] === "sessionId") {
+				return;
+			}
+		});
+		this.router.navigate(["/login"]);
+	}
 }
