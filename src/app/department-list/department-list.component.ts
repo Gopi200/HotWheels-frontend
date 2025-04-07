@@ -24,5 +24,5 @@ export class DepartmentListComponent implements OnInit{
      this.departmentData = await this.departmentListService.departmentListFetchrequest();
      console.log(this.departmentData);
   }
-  
+
 }
