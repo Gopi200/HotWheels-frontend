@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { AccountListComponent } from './accountlist.component';
+import { AccountListComponent } from "./accountlist.component";
 
-describe('AccountlistComponent', () => {
+describe("AccountlistComponent", () => {
     let component: AccountListComponent;
     let fixture: ComponentFixture<AccountListComponent>;
 
@@ -17,7 +17,7 @@ describe('AccountlistComponent', () => {
         fixture.detectChanges();
     });
 
-    it('should create', () => {
+    it("should create", () => {
         expect(component).toBeTruthy();
     });
 });
