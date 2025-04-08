@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { DepartmentListData} from "./department-list";
+import { DepartmentListData, ResponseDepartmentData} from "./department-list";
 import { HttpClient } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
 
@@ -7,15 +7,14 @@ import { firstValueFrom } from "rxjs";
   providedIn: "root"
 })
 export class DepartmentListService {
-  private departmentName: DepartmentListData[] = [];
 
   public constructor(private httpClient: HttpClient) { }
 
  /**
-  * @returns response.map
+  * @returns response.map "Het resultaat van response"
   * @author Noah Benabdallah
   */
-  public async departmentListFetchrequest(): Promise<DepartmentListData[]> {
+  public async departmentListFetchrequest(): Promise<ResponseDepartmentData[]> {
     const response: DepartmentListData[] = await firstValueFrom(
       this.httpClient.get<DepartmentListData[]>(
         `http://localhost:3002/admin/department-list`,
@@ -24,9 +23,7 @@ export class DepartmentListService {
         }
       )
     );
-    return response.map(departmentData => ({
-      name: departmentData.name
-    }));
+    return response.map((departmentData) => { return new ResponseDepartmentData(departmentData.name); }); //De map itereert over het resultaat van response. 
    
   }
 
