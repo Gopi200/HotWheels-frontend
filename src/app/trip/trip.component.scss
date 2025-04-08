@@ -1,0 +1,25 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mat-mdc-radio-button ~ .mat-mdc-radio-button {
+  margin-left: 16px;
+}
+
+.tripcontainer {
+  margin: auto;
+}
+
+.selectType {
+  margin: auto;
+}
+
+h2 {
+  margin: auto;
+}
+
+.example-button-row {
+  margin: auto;
+}

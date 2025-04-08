@@ -1,42 +1,45 @@
-<section class="trip-registration">
-  <h2>Rittenregistratie</h2>
+<h2>Rittenregistratie</h2>
+<section class="tripcontainer">
+  <mat-form-field>
+    <mat-label>Aantal kilometers</mat-label>
+    <input matInput />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Type brandstof</mat-label>
+    <mat-select>
+      <mat-option value="one">Benzine</mat-option>
+      <mat-option value="two">Diesel</mat-option>
+      <mat-option value="two">Elektrisch</mat-option>
+    </mat-select>
+  </mat-form-field>
+<!-- ------------------------------------------------------------ -->
+  <mat-form-field>
+    <mat-label>Voer een datum in</mat-label>
+    <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
+      <input matStartDate formControlName="start" placeholder="Start date" />
+      <input matEndDate formControlName="end" placeholder="End date" />
+    </mat-date-range-input>
+    <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker></mat-date-range-picker>
 
-  <form class="trip-form">
-    <section class="input-group">
-      <label for="maandag">Maandag</label>
-      <input id="maandag" type="number" placeholder="Aantal km" min="0" />
-    </section>
+    @if (range.controls.start.hasError('matStartDateInvalid')) {
+    <mat-error>Ongeldig startdatum</mat-error>
+    } @if (range.controls.end.hasError('matEndDateInvalid')) {
+    <mat-error>Ongeldig einddatum</mat-error>
+    }
+  </mat-form-field>
+</section>
+<!-- ------------------------------------------------------------ -->
+<section class = "selectType">
+  <mat-radio-group aria-label="Select an option">
+  <mat-radio-button value="1">Zakelijk</mat-radio-button>
+  <mat-radio-button value="2">Woon-werk</mat-radio-button>
+</mat-radio-group>
+</section>
 
-    <section class="input-group">
-      <label for="dinsdag">Dinsdag</label>
-      <input id="dinsdag" type="number" placeholder="Aantal km" min="0" />
-    </section>
+<!-- ------------------------------------------------------------ -->
 
-    <section class="input-group">
-      <label for="woensdag">Woensdag</label>
-      <input id="woensdag" type="number" placeholder="Aantal km" min="0" />
-    </section>
-
-    <section class="input-group">
-      <label for="donderdag">Donderdag</label>
-      <input id="donderdag" type="number" placeholder="Aantal km" min="0" />
-    </section>
-
-    <section class="input-group">
-      <label for="vrijdag">Vrijdag</label>
-      <input id="vrijdag" type="number" placeholder="Aantal km" min="0" />
-    </section>
-
-    <section class="input-group">
-      <label for="zaterdag">Zaterdag</label>
-      <input id="zaterdag" type="number" placeholder="Aantal km" min="0" />
-    </section>
-
-    <section class="input-group">
-      <label for="zondag">Zondag</label>
-      <input id="zondag" type="number" placeholder="Aantal km" min="0" />
-    </section>
-
-    <button type="submit" class="submit-btn">Opslaan</button>
-  </form>
+<section class="example-button-row">
+    <button mat-flat-button>Verstuur</button>
 </section>
