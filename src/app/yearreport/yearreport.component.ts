@@ -9,6 +9,10 @@ import { MatTableModule } from "@angular/material/table";
 })
 export class YearreportComponent implements OnInit {
 
+  public constructor() {
+    
+  }
+
 
   /**
    * @author Noah Benabdallah
