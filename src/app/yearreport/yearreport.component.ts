@@ -1,5 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { MatTableModule } from "@angular/material/table";
+import { YearreportService } from "../yearreport.service";
+import { YearReportResponseData } from "../yearreport";
 
 @Component({
   selector: "app-yearreport",
@@ -8,8 +10,11 @@ import { MatTableModule } from "@angular/material/table";
   styleUrl: "./yearreport.component.scss"
 })
 export class YearreportComponent implements OnInit {
+  protected yearReportData: YearReportResponseData | undefined;
 
-  public constructor() {
+  protected displayedColumns: string[] = ["vehicle", "business", "commuting"];
+
+  public constructor(private yearReportService: YearreportService) {
     
   }
 
@@ -18,7 +23,7 @@ export class YearreportComponent implements OnInit {
    * @author Noah Benabdallah
    */
   public async ngOnInit(): Promise<void> {
-    throw new Error("Method not implemented.");
+    this.yearReportData = await this.yearReportService.yearReportRequest();
   }
 
 }
