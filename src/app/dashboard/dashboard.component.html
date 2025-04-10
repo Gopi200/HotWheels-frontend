@@ -6,7 +6,7 @@
         </mat-card-header>
         <mat-card-content>
             <mat-divider></mat-divider>
-            <p [innerText]="distance + ' KM'"></p>
+            <p [innerText]="distance + ' KM'" *ngIf="distance !== -1; else progressSpinner"></p>
         </mat-card-content>
     </mat-card>
 
@@ -16,9 +16,13 @@
         </mat-card-header>
         <mat-card-content>
             <mat-divider></mat-divider>
-            <p [innerText]="emission + ' KG CO2'"></p>
+            <p [innerText]="emission + ' KG CO2'" *ngIf="emission !== -1; else progressSpinner"></p>
         </mat-card-content>
     </mat-card>
 </section>
 
 <section id="tableSection"></section>
+
+<ng-template #progressSpinner>
+    <mat-spinner></mat-spinner>
+</ng-template>
