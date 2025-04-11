@@ -7,5 +7,6 @@ export interface TripRow {
 export interface Trip {
 	distance: number;
 	business: boolean;
-	date: Date;
+	date: number;
+    emissionType: string;
 }

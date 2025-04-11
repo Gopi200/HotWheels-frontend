@@ -5,53 +5,76 @@ import { HttpResponse } from "@angular/common/http";
 import { StatusHandlerService } from "./status-handler.service";
 
 @Injectable({
-	providedIn: "root"
+  providedIn: "root"
 })
 export class TripService {
-	private trips: Trip[] = [];
-	private tripSetLength: number = 50;
+  private trips: Trip[] = [];
+  private tripSetLength: number = 50;
+  private tripAmount: number = -1;
 
-	public constructor(
-		private requestHandlerService: RequestHandlerService,
-		private statusHandlerService: StatusHandlerService
-	) {}
+  public constructor(
+    private requestHandlerService: RequestHandlerService,
+    private statusHandlerService: StatusHandlerService
+  ) { }
 
-	/**
-	 * Gets a set of trips from the back-end.
-	 * @returns The status of the response received from the back-end.
-	 * @author Robin Walthuis
-	 */
-	public async getTrips(): Promise<number> {
-		const setNumber: number = Math.floor(this.trips.length / this.tripSetLength);
-		const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch(`/employee/trips/${setNumber}`, "GET");
+  /**
+   * Gets a set of trips from the back-end.
+   * @returns The status of the response received from the back-end.
+   * @author Robin Walthuis
+   */
+  public async getTrips(): Promise<number> {
+    if (this.trips.length < this.tripAmount) {
+      const setNumber: number = Math.floor(this.trips.length / this.tripSetLength);
+      const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch(`/employee/trips/${setNumber}`, "GET");
 
-		if (response.status === 200) {
-			this.trips.push(...response.body!);
-		}
+      if (response.status === 200) {
+        this.trips.push(...response.body!);
+      }
 
-		return response.status;
-	}
+      return response.status;
+    } else {
+      throw new Error("No more trips to be requested");
+    }
+  }
 
-	/**
-	 * Gets trips from the back-end until it has the amount requested, then returns them as trip rows.
-	 * @param amount The amount of trip rows being requested.
-	 * @returns An array of trip rows.
-	 * @author Robin Walthuis
-	 */
-	public async getRecentTripRows(amount: number): Promise<TripRow[]> {
-		while (this.trips.length < amount) {
-			const status: number = await this.getTrips();
+  /**
+   * Gets trips from the back-end until it has the amount requested, then returns them as trip rows.
+   * @param amount The amount of trip rows being requested.
+   * @returns An array of trip rows.
+   * @author Robin Walthuis
+   */
+  public async getRecentTripRows(amount: number): Promise<TripRow[]> {
+    if (this.tripAmount === -1) {
+      await this.getTripAmount();
+    }
 
-			if (status !== 200) {
-				this.statusHandlerService.defaultStatusHandler(status);
-				break;
-			}
-		}
+    if (amount > this.tripAmount) {
+      amount = this.tripAmount;
+    }
 
-		const requestedTrips: Trip[] = this.trips.slice(0, amount);
+    while (this.trips.length < amount) {
+      const status: number = await this.getTrips();
 
-		return requestedTrips.map((trip) => {
-			return { business: trip.business ? "Zakelijk" : "Woon-werk", date: trip.date.toLocaleDateString(), distance: trip.distance };
-		});
-	}
+      if (status !== 200) {
+        this.statusHandlerService.defaultStatusHandler(status);
+        break;
+      }
+    }
+
+    const requestedTrips: Trip[] = this.trips.slice(0, amount);
+
+    return requestedTrips.map((trip) => {
+      return { business: trip.business ? "Zakelijk" : "Woon-werk", date: new Date(trip.date).toLocaleDateString(), distance: trip.distance };
+    });
+  }
+
+  /**
+   * Gets the amount of trips the current user has.
+   * @author Robin Walthuis
+   */
+  private async getTripAmount(): Promise<void> {
+    const response: HttpResponse<{amount: number}> = await this.requestHandlerService.fetch("/employee/trips/amount", "GET");
+    this.statusHandlerService.defaultStatusHandler(response.status);
+    this.tripAmount = response.body!.amount;
+  }
 }
