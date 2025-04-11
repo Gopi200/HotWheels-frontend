@@ -21,13 +21,7 @@ import { TripService } from "../trip.service";
 export class DashboardComponent implements OnInit {
 	public distance: number = -1;
 	public emission: number = -1;
-	public tripDataSource: TripRow[] = [
-		// { distance: 50, business: "Zakelijk", date: "10-04-2025" },
-		// { distance: 10, business: "Woon-werk", date: "08-04-2025" },
-		// { distance: 10, business: "Woon-werk", date: "09-04-2025" },
-		// { distance: 10, business: "Woon-werk", date: "10-04-2025" },
-		// { distance: 30, business: "Zakelijk", date: "09-04-2025" }
-	];
+	public tripDataSource: TripRow[] = [];
 	public tripDisplayedColumns: string[] = ["distance", "business", "date"];
 
 	public constructor(
