@@ -2,7 +2,7 @@ import { TestBed } from "@angular/core/testing";
 import { provideHttpClientTesting, HttpTestingController, TestRequest } from "@angular/common/http/testing";
 import { UserService } from "./user.service";
 import { provideHttpClient } from "@angular/common/http";
-import { RequestLoginData, ResponseData } from "./userdata.model";
+import { RequestLoginData, ResponseLoginData } from "./logindata.model";
 
 describe("UserService", () => {
     let service: UserService;
@@ -31,10 +31,10 @@ describe("UserService", () => {
     it("Should send a login request and return a ResponseData object", async () => {
         // Arrange: Create login data and mock response
         const loginData: RequestLoginData = new RequestLoginData("testuser@example.com", "Password123");
-        const mockResponse: ResponseData = new ResponseData(200, { role: "Login successful" });
+        const mockResponse: ResponseLoginData = new ResponseLoginData(200, { role: "Login successful" });
 
         // Act: Call the loginFetchRequest method
-        const promise: Promise<ResponseData> = service.loginRequest(loginData);
+        const promise: Promise<ResponseLoginData> = service.loginRequest(loginData);
 
         // Assert: Verify the HTTP request details
         const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
@@ -45,7 +45,7 @@ describe("UserService", () => {
         req.flush(mockResponse.body, { status: mockResponse.statusCode, statusText: "OK" });
 
         // Verify the response returned by the service
-        const response: ResponseData = await promise;
+        const response: ResponseLoginData = await promise;
         expect(response).toEqual(mockResponse);
     });
 
@@ -76,17 +76,17 @@ describe("UserService", () => {
     it("should map the response to a ResponseData object", async () => {
         // Arrange: Create login data and mock response
         const loginData: RequestLoginData = new RequestLoginData("testuser@example.com", "Password123");
-        const mockResponse: ResponseData = new ResponseData(200, { role: "Login successful" });
+        const mockResponse: ResponseLoginData = new ResponseLoginData(200, { role: "Login successful" });
 
         // Act: Call the loginFetchRequest method
-        const promise: Promise<ResponseData> = service.loginRequest(loginData);
+        const promise: Promise<ResponseLoginData> = service.loginRequest(loginData);
 
         // Assert: Verify the HTTP request details
         const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
         req.flush(mockResponse.body, { status: mockResponse.statusCode, statusText: "OK" });
 
         // Verify that the response is correctly mapped to a ResponseData object
-        const response: ResponseData = await promise;
+        const response: ResponseLoginData = await promise;
         expect(response).toEqual(mockResponse);
     });
 });
