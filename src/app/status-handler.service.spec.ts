@@ -13,9 +13,9 @@ describe("StatusHandlerService", () => {
 			imports: [RouterModule.forRoot(routes)],
 			providers: [provideHttpClient(withFetch())]
 		});
-		
+
 		service = TestBed.inject(StatusHandlerService);
-		spyOn(service["matSnackBar"],"open").and.stub();
+		spyOn(service["matSnackBar"], "open").and.stub();
 	});
 
 	it("should be created", () => {
@@ -23,7 +23,7 @@ describe("StatusHandlerService", () => {
 	});
 
 	it("should log the user out on status 401", () => {
-		spyOn(service["userService"],"logOut").and.stub();
+		spyOn(service["userService"], "logOut").and.stub();
 		service.defaultStatusHandler(401);
 		expect(service["userService"].logOut).toHaveBeenCalled();
 	});

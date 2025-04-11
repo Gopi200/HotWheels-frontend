@@ -5,11 +5,13 @@ import { provideHttpClient, withFetch } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting, TestRequest } from "@angular/common/http/testing";
 import { Trip, TripRow } from "./trip";
 
-const dummyTrips: Trip[] = [{ distance: 50, business: true, date: 1744236000, emissionType: "Auto benzine" },
-{ distance: 10, business: false, date: 1744063200, emissionType: "Auto diesel" },
-{ distance: 10, business: false, date: 1744149600, emissionType: "Auto diesel" },
-{ distance: 10, business: false, date: 1744236000, emissionType: "Auto benzine" },
-{ distance: 30, business: false, date: 1744149600, emissionType: "Auto diesel" }];
+const dummyTrips: Trip[] = [
+	{ distance: 50, business: true, date: 1744236000, emissionType: "Auto benzine" },
+	{ distance: 10, business: false, date: 1744063200, emissionType: "Auto diesel" },
+	{ distance: 10, business: false, date: 1744149600, emissionType: "Auto diesel" },
+	{ distance: 10, business: false, date: 1744236000, emissionType: "Auto benzine" },
+	{ distance: 30, business: false, date: 1744149600, emissionType: "Auto diesel" }
+];
 
 describe("TripService", () => {
 	let service: TripService;
@@ -43,7 +45,9 @@ describe("TripService", () => {
 
 	it("should get trips if there are not enough cached", () => {
 		service["tripAmount"] = 60;
-		service["trips"] = Array.from({length: 50}, () => {return dummyTrips[0];});
+		service["trips"] = Array.from({ length: 50 }, () => {
+			return dummyTrips[0];
+		});
 		service.getRecentTripRows(55);
 		const req: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trips/1");
 		expect(req.request.method).toBe("GET");
@@ -67,10 +71,18 @@ describe("TripService", () => {
 		service["tripAmount"] = 60;
 		const tripRowsPromise: Promise<TripRow[]> = service.getRecentTripRows(55);
 		const req1: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trips/0");
-		req1.flush(Array.from({length: 50}, () => {return dummyTrips[0];}));
+		req1.flush(
+			Array.from({ length: 50 }, () => {
+				return dummyTrips[0];
+			})
+		);
 		tick();
 		const req2: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trips/1");
-		req2.flush(Array.from({length: 10}, () => {return dummyTrips[1];}));
+		req2.flush(
+			Array.from({ length: 10 }, () => {
+				return dummyTrips[1];
+			})
+		);
 		const tripRows: TripRow[] = await tripRowsPromise;
 		expect(service["trips"].length).toBe(60);
 		expect(tripRows.length).toBe(55);

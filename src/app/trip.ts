@@ -8,5 +8,5 @@ export interface Trip {
 	distance: number;
 	business: boolean;
 	date: number;
-    emissionType: string;
+	emissionType: string;
 }

@@ -6,9 +6,6 @@ import { EmissionService } from "../emission.service";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { NgIf } from "@angular/common";
 import { UserEmission } from "../user-emission";
-import { MatSnackBar } from "@angular/material/snack-bar";
-import { UserService } from "../user.service";
-import { Router } from "@angular/router";
 import { TripRow } from "../trip";
 import { TripService } from "../trip.service";
 
@@ -26,9 +23,6 @@ export class DashboardComponent implements OnInit {
 
 	public constructor(
 		private emissionService: EmissionService,
-		private matSnackBar: MatSnackBar,
-		private userService: UserService,
-		private router: Router,
 		private tripService: TripService
 	) {}
 
