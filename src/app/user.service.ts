@@ -38,7 +38,8 @@ export class UserService {
                         lastname: accountData.lastname,
                         email: accountData.email,
                         department: accountData.department,
-                        role: accountData.role
+                        role: accountData.role,
+                        emission: accountData.emission
                     });
                 });
             }
