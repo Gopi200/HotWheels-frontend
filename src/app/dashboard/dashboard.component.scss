@@ -1,0 +1,67 @@
+:host {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+#statisticsSection {
+    height: 30%;
+    min-height: 130px;
+    display: flex;
+    justify-content: space-around;
+
+    mat-card {
+        width: 30%;
+    }
+
+    mat-card-header {
+        padding-bottom: 10px;
+        align-self: center;
+    }
+
+    mat-card-title {
+        text-align: center;
+        font: var(--mat-sys-headline-medium)
+    }
+
+    mat-card-content {
+        height: 100%;
+
+        p {
+            position: relative;
+            top: 50%;
+            margin: 0;
+            transform: translate(0, -50%);
+            text-align: center;
+            font: var(--mat-sys-title-large)
+        }
+
+        mat-spinner {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            margin: 0;
+            transform: translate(-50%, -50%);
+            font: var(--mat-sys-title-large)
+        }
+    }
+}
+
+#tableSection {
+    max-height: 40%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+
+    table {
+        width: 40%;
+        min-width: 0;
+        overflow: hidden;
+        border-style: solid;
+        border-spacing: unset;
+        border-color: var(--mat-sys-outline);
+        border-width: 1px;
+        border-radius: var(--mat-sys-corner-medium);
+    }
+}
