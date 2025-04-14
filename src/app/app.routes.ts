@@ -3,10 +3,11 @@ import { LoginComponent } from "./login/login.component";
 import { UnderConstructionComponent } from "./under-construction/under-construction.component";
 import { ErrorComponent } from "./error/error.component";
 import { PrivacyPolicyComponent } from "./privacy-policy/privacy-policy.component";
+import { DashboardComponent } from "./dashboard/dashboard.component";
 
 export const routes: Routes = [
 	{ path: "login", component: LoginComponent },
-	{ path: "", component: UnderConstructionComponent },
+	{ path: "", component: DashboardComponent },
 	{ path: "rit-registratie", component: UnderConstructionComponent },
 	{ path: "auto-uitleen", component: UnderConstructionComponent },
 	{ path: "privacybeleid", component: PrivacyPolicyComponent },
