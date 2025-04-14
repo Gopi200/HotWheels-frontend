@@ -1,0 +1,50 @@
+import { Component, OnInit } from "@angular/core";
+import { MatCardModule } from "@angular/material/card";
+import { MatDividerModule } from "@angular/material/divider";
+import { MatTableModule } from "@angular/material/table";
+import { EmissionService } from "../emission.service";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { NgIf } from "@angular/common";
+import { UserEmission } from "../user-emission";
+import { TripRow } from "../trip";
+import { TripService } from "../trip.service";
+
+@Component({
+	selector: "app-dashboard",
+	imports: [MatCardModule, MatDividerModule, MatProgressSpinnerModule, NgIf, MatTableModule],
+	templateUrl: "./dashboard.component.html",
+	styleUrl: "./dashboard.component.scss"
+})
+export class DashboardComponent implements OnInit {
+	public distance: number = -1;
+	public emission: number = -1;
+	public tripDataSource: TripRow[] = [];
+	public tripDisplayedColumns: string[] = ["distance", "business", "date"];
+
+	public constructor(
+		private emissionService: EmissionService,
+		private tripService: TripService
+	) {}
+
+	/**
+	 * Gets distance, emission and recent trips when the component loads in.
+	 * @author Robin Walthuis
+	 */
+	public async ngOnInit(): Promise<void> {
+		this.getEmission();
+		this.tripDataSource = await this.tripService.getRecentTripRows(5);
+	}
+
+	/**
+	 * Gets emission and handles errors.
+	 * @author Robin Walthuis
+	 */
+	private async getEmission(): Promise<void> {
+		const response: UserEmission | null = await this.emissionService.getEmission();
+
+		if (response) {
+			this.distance = response.distance;
+			this.emission = response.emission;
+		}
+	}
+}
