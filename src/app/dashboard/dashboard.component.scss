@@ -49,5 +49,19 @@
 }
 
 #tableSection {
-    height: 40%;
+    max-height: 40%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+
+    table {
+        width: 40%;
+        min-width: 0;
+        overflow: hidden;
+        border-style: solid;
+        border-spacing: unset;
+        border-color: var(--mat-sys-outline);
+        border-width: 1px;
+        border-radius: var(--mat-sys-corner-medium);
+    }
 }
