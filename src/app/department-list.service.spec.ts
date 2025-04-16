@@ -3,7 +3,6 @@ import { TestBed } from "@angular/core/testing";
 import { DepartmentListService } from "./department-list.service";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { provideHttpClient } from "@angular/common/http";
-import { UserService } from "./user.service";
 
 describe("DepartmentListService", () => {
   let service: DepartmentListService;

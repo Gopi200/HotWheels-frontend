@@ -23,9 +23,4 @@ export class YearreportService {
      return new YearReportResponseData(response.body!.businessVehicles, response.body!.commutingVehicles, response.body!.totalEmission);
   };
 
-  // public yearReportRequest(): Observable<YearReportResponseData> {
-  //   return this.http.get<YearReportResponseData>(this.apiUrl, {
-  //     withCredentials: true
-  //   });
-  // }
 }
