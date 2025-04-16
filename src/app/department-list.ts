@@ -1,11 +1,11 @@
 export interface DepartmentListData {
-    name: string;
+	name: string;
 }
 
 export class ResponseDepartmentData {
-    protected name: string;
+	protected name: string;
 
-    public constructor(name: string) {
-        this.name = name;
-    }
+	public constructor(name: string) {
+		this.name = name;
+	}
 }
