@@ -22,7 +22,6 @@ export class DepartmentListComponent implements OnInit{
    */
    public async ngOnInit(): Promise<void> {
      this.departmentData = await this.departmentListService.departmentListFetchrequest();
-     console.log(this.departmentData);
   }
 
 }
