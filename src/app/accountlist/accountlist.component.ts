@@ -20,7 +20,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 })
 export class AccountListComponent implements OnInit, AfterViewInit {
 
-    protected displayedColumns: string[] = ["firstname", "lastname", "email", "department", "role", "emission"];
+    protected displayedColumns: string[] = ["firstname", "lastname", "email", "department", "role"];
     protected dataSource!: AccountListDataSource;
     protected defaultPageSize: number = 10;
     protected accountAmount!: number;
@@ -56,9 +56,7 @@ export class AccountListComponent implements OnInit, AfterViewInit {
      * @author Finn Tigchelaar
      */
     public handleError(status: number): void {
-        if (status === -1 || status === 200) {
-            return;
-        } else if (status === 401) {
+        if (status === 401) {
             this.userService.logOut();
         } else if (status === 403) {
             this.router.navigate(["/"]);

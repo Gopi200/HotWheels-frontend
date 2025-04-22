@@ -4,5 +4,4 @@ export interface AccountListInterface {
     email: string,
     department: string,
     role: string;
-    emission: string;
 }
