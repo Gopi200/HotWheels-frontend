@@ -75,9 +75,6 @@ export class TripService {
 	private async getTripAmount(): Promise<void> {
 		const response: HttpResponse<{ amount: number }> = await this.requestHandlerService.fetch("/employee/trips/amount", "GET");
 		this.statusHandlerService.defaultStatusHandler(response.status);
-
-		if (response.body?.amount) {
-			this.tripAmount = response.body.amount;
-		}
+		this.tripAmount = response.body!.amount;
 	}
 }
