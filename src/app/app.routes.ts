@@ -5,11 +5,10 @@ import { ErrorComponent } from "./error/error.component";
 import { PrivacyPolicyComponent } from "./privacy-policy/privacy-policy.component";
 import { AccountListComponent } from "./accountlist/accountlist.component";
 import { AccountcreationComponent } from "./accountcreation/accountcreation.component";
-import { DashboardComponent } from "./dashboard/dashboard.component";
 
 export const routes: Routes = [
     { path: "login", component: LoginComponent },
-    { path: "", component: DashboardComponent },
+    { path: "", component: UnderConstructionComponent },
     { path: "rit-registratie", component: UnderConstructionComponent },
     { path: "auto-uitleen", component: UnderConstructionComponent },
     { path: "privacybeleid", component: PrivacyPolicyComponent },
