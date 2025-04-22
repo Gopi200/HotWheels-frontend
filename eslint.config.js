@@ -170,9 +170,7 @@ export default pluginTs.config(
             MethodDefinition: true
           },
           checkConstructors: false,
-          enableFixer: false,
-          checkGetters: false,
-          checkSetters: false,
+          enableFixer: false
         }
       ],
       "jsdoc/check-values": [
