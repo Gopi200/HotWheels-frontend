@@ -7,24 +7,24 @@ import { routes } from "../app.routes";
 import { provideHttpClient, withFetch } from "@angular/common/http";
 
 describe("DepartmentListComponent", () => {
-	let component: DepartmentListComponent;
-	let fixture: ComponentFixture<DepartmentListComponent>;
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	let loader: HarnessLoader;
+  let component: DepartmentListComponent;
+  let fixture: ComponentFixture<DepartmentListComponent>;
+  let loader: HarnessLoader;
 
-	beforeEach(async () => {
-		await TestBed.configureTestingModule({
-			imports: [DepartmentListComponent, RouterModule.forRoot(routes)],
-			providers: [provideHttpClient(withFetch())]
-		}).compileComponents();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [DepartmentListComponent, RouterModule.forRoot(routes)],
+      providers: [provideHttpClient(withFetch())]
+    })
+    .compileComponents();
 
-		fixture = TestBed.createComponent(DepartmentListComponent);
-		loader = TestbedHarnessEnvironment.loader(fixture);
-		component = fixture.componentInstance;
-		fixture.detectChanges();
-	});
+    fixture = TestBed.createComponent(DepartmentListComponent);
+    loader = TestbedHarnessEnvironment.loader(fixture);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
 
-	it("should create", () => {
-		expect(component).toBeTruthy();
-	});
+  it("should create", () => {
+    expect(component).toBeTruthy();
+  });
 });

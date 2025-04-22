@@ -10,7 +10,6 @@ import { MatInputModule } from "@angular/material/input";
 import { MatButtonModule } from "@angular/material/button";
 import { MatSelectModule } from "@angular/material/select";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { ResponseDepartmentData } from "../department-list";
 
 describe("AccountcreationComponent", () => {
 	let component: AccountcreationComponent;
@@ -45,7 +44,7 @@ describe("AccountcreationComponent", () => {
 	});
 
 	it("should fetch and set departments on initialization", async () => {
-		const mockDepartments: ResponseDepartmentData[] = [new ResponseDepartmentData("IT"), new ResponseDepartmentData("HR")];
+		const mockDepartments: { name: string }[] = [{ name: "IT" }, { name: "HR" }];
 		departmentListServiceMock.departmentListFetchrequest.and.returnValue(Promise.resolve(mockDepartments));
 
 		await component.ngOnInit();
