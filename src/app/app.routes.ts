@@ -4,7 +4,6 @@ import { UnderConstructionComponent } from "./under-construction/under-construct
 import { ErrorComponent } from "./error/error.component";
 import { PrivacyPolicyComponent } from "./privacy-policy/privacy-policy.component";
 import { AccountListComponent } from "./accountlist/accountlist.component";
-import { AccountcreationComponent } from "./accountcreation/accountcreation.component";
 
 export const routes: Routes = [
     { path: "login", component: LoginComponent },
@@ -15,7 +14,6 @@ export const routes: Routes = [
     { path: "verander-wachtwoord", component: UnderConstructionComponent },
     { path: "afdeling-statistieken", component: UnderConstructionComponent },
     { path: "admin/accountlijst", component: AccountListComponent },
-    { path: "admin/accountlijst/admin/account-afdeling-aanmaken", component: AccountcreationComponent },
     { path: "admin/autos", component: UnderConstructionComponent },
     { path: "admin/afdelingen", component: UnderConstructionComponent },
     { path: "admin/jaarrapportage", component: UnderConstructionComponent },
