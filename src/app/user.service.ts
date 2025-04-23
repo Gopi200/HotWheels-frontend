@@ -1,9 +1,10 @@
 import { Injectable } from "@angular/core";
-import { RequestLoginData, ResponseData, ResponseInterface } from "./userdata.model";
+import { RequestLoginData, ResponseLoginData, ResponseLoginInterface } from "./logindata.model";
 import { HttpResponse } from "@angular/common/http";
 import { RequestHandlerService } from "./request-handler.service";
 import { AccountListInterface } from "./accountlist";
 import { BehaviorSubject } from "rxjs";
+import { RequestAccountCreation, ResponseAccountData, ResponseAccountInterface } from "./accountcreation.model";
 
 @Injectable({
     providedIn: "root"
@@ -15,6 +16,17 @@ export class UserService {
     private accountSubject: BehaviorSubject<AccountListInterface[]> = new BehaviorSubject<AccountListInterface[]>([]);
 
     public constructor(private requestHandlerService: RequestHandlerService) { }
+
+    /**
+     * Sends a request to the backend to create a new account.
+     * @param newAccount is the data of the new account.
+     * @returns a status code and the newly generated password.
+     * @author Finn Tigchelaar
+     */
+    public async createAccountRequest(newAccount: RequestAccountCreation): Promise<ResponseAccountData> {
+        const response: HttpResponse<ResponseAccountInterface> = await this.requestHandlerService.fetch("/admin/account-creation", "POST", { body: newAccount });
+        return new ResponseAccountData(response.status, response.body!);
+    }
 
     /**
      * Gets a set of account form the backend.
@@ -97,9 +109,9 @@ export class UserService {
      * @returns A ResponseData object containing a status code and a response body containing a role.
      * @author Finn Tigchelaar
      */
-    public async loginRequest(loginData: RequestLoginData): Promise<ResponseData> {
-        const response: HttpResponse<ResponseInterface> = await this.requestHandlerService.fetch("/login", "POST", { body: loginData });
-        return new ResponseData(response.status, response.body!);
+    public async loginRequest(loginData: RequestLoginData): Promise<ResponseLoginData> {
+        const response: HttpResponse<ResponseLoginInterface> = await this.requestHandlerService.fetch("/login", "POST", { body: loginData });
+        return new ResponseLoginData(response.status, response.body!);
     }
 
     /**
