@@ -3,7 +3,6 @@ import { LoginComponent } from "./login/login.component";
 import { UnderConstructionComponent } from "./under-construction/under-construction.component";
 import { ErrorComponent } from "./error/error.component";
 import { PrivacyPolicyComponent } from "./privacy-policy/privacy-policy.component";
-import { DepartmentListComponent } from "./department-list/department-list.component";
 import { AccountListComponent } from "./accountlist/accountlist.component";
 import { AccountcreationComponent } from "./accountcreation/accountcreation.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";

@@ -3,6 +3,6 @@ export interface AccountListInterface {
     lastname: string,
     email: string,
     department: string,
-    role: string;
-    emission: string;
+    role: string,
+    emission: string
 }
