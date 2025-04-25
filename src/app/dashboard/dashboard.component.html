@@ -1,0 +1,48 @@
+<section id="statisticsSection">
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Jouw gereden afstand dit jaar</mat-card-title>
+            <mat-card-subtitle></mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <mat-divider></mat-divider>
+            <p [innerText]="distance + ' KM'" *ngIf="distance !== -1; else progressSpinner"></p>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Jouw totale uitstoot dit jaar</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <mat-divider></mat-divider>
+            <p [innerText]="emission + ' KG CO2'" *ngIf="emission !== -1; else progressSpinner"></p>
+        </mat-card-content>
+    </mat-card>
+</section>
+
+<section id="tableSection">
+    <table mat-table [dataSource]="tripDataSource">
+        <ng-container matColumnDef="date">
+            <th mat-header-cell *matHeaderCellDef>Datum</th>
+            <td mat-cell *matCellDef="let trip"> {{trip.date}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="distance">
+            <th mat-header-cell *matHeaderCellDef>Afstand (<i>km</i>)</th>
+            <td mat-cell *matCellDef="let trip"> {{trip.distance}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="business">
+            <th mat-header-cell *matHeaderCellDef>Type</th>
+            <td mat-cell *matCellDef="let trip"> {{trip.business}}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="tripDisplayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: tripDisplayedColumns"></tr>
+    </table>
+</section>
+
+<ng-template #progressSpinner>
+    <mat-spinner></mat-spinner>
+</ng-template>

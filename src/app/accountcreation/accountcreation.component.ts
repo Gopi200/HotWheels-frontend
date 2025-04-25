@@ -6,12 +6,11 @@ import { MatInputModule } from "@angular/material/input";
 import { UserService } from "../user.service";
 import { Router } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { RequestAccountCreation } from "../accountcreation.model";
 import { MatSelectModule } from "@angular/material/select";
-import { ResponseAccountData } from "../accountcreation.model";
 import { ResponseDepartmentData } from "../department-list";
 import { DepartmentListService } from "../department-list.service";
 import { CommonModule } from "@angular/common";
+import { RequestAccountCreation, ResponseAccountData } from "../accountcreation.model";
 
 @Component({
 	selector: "app-accountcreation",

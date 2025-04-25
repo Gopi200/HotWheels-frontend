@@ -13,7 +13,7 @@ describe("AccountListComponent", () => {
 	let mockRouter: jasmine.SpyObj<Router>;
 	let mockMatSnackBar: jasmine.SpyObj<MatSnackBar>;
 
-	beforeEach(() => {
+	beforeEach(async () => {
 		mockUserService = jasmine.createSpyObj("UserService", ["getAccountAmount", "logOut"]);
 		mockRouter = jasmine.createSpyObj("Router", ["navigate"]);
 		mockMatSnackBar = jasmine.createSpyObj("MatSnackBar", ["open"]);
@@ -30,11 +30,27 @@ describe("AccountListComponent", () => {
 		});
 
 		fixture = TestBed.createComponent(AccountListComponent);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
+		component = fixture.componentInstance;
 	});
 
-    it("should create", () => {
-        expect(component).toBeTruthy();
-    });
+	it("should create the component", () => {
+		expect(component).toBeTruthy();
+	});
+
+	it("should handle errors correctly in handleError", () => {
+		component.handleError(401);
+		expect(mockUserService.logOut).toHaveBeenCalled();
+
+		component.handleError(403);
+		expect(mockRouter.navigate).toHaveBeenCalledWith(["/"]);
+
+		component.handleError(204);
+		expect(mockMatSnackBar.open).toHaveBeenCalledWith("Er kon geen data worden opgehaald", "Sluiten", { duration: 3000, verticalPosition: "top" });
+
+		component.handleError(500);
+		expect(mockMatSnackBar.open).toHaveBeenCalledWith("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
+
+		component.handleError(999);
+		expect(mockMatSnackBar.open).toHaveBeenCalledWith("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
+	});
 });
