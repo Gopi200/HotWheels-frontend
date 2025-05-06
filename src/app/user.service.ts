@@ -5,6 +5,7 @@ import { RequestHandlerService } from "./request-handler.service";
 import { AccountListInterface } from "./accountlist";
 import { BehaviorSubject } from "rxjs";
 import { ChangePassword, ResponsePasswordInterface } from "./changepassword.model";
+import { RequestAccountCreation, ResponseAccountData, ResponseAccountInterface } from "./accountcreation.model";
 
 @Injectable({
 	providedIn: "root"
@@ -26,6 +27,17 @@ export class UserService {
 	public async updatePassword(passwordData: ChangePassword): Promise<number> {
 		const response: HttpResponse<ResponsePasswordInterface> = await this.requestHandlerService.fetch("/employee/password", "PATCH", { body: passwordData });
 		return response.status;
+	}
+
+	/**
+	 * Sends a request to the backend to create a new account.
+	 * @param newAccount is the data of the new account.
+	 * @returns a status code and the newly generated password.
+	 * @author Finn Tigchelaar
+	 */
+	public async createAccountRequest(newAccount: RequestAccountCreation): Promise<ResponseAccountData> {
+		const response: HttpResponse<ResponseAccountInterface> = await this.requestHandlerService.fetch("/admin/account-creation", "POST", { body: newAccount });
+		return new ResponseAccountData(response.status, response.body!);
 	}
 
 	/**

@@ -3,9 +3,15 @@ export interface DepartmentListData {
 }
 
 export class ResponseDepartmentData {
-	protected name: string;
+	private _name: string;
+	public get name(): string {
+		return this._name;
+	}
+	protected set name(value: string) {
+		this._name = value;
+	}
 
 	public constructor(name: string) {
-		this.name = name;
+		this._name = name;
 	}
 }
