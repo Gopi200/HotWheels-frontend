@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { TripComponent } from './trip.component';
+import { TripComponent } from "./trip.component";
 
-describe('TripComponent', () => {
+describe("TripComponent", () => {
   let component: TripComponent;
   let fixture: ComponentFixture<TripComponent>;
 
@@ -17,7 +17,7 @@ describe('TripComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,45 +1,216 @@
-<h2>Rittenregistratie</h2>
-<section class="tripcontainer">
-  <mat-form-field>
-    <mat-label>Aantal kilometers</mat-label>
-    <input matInput />
-  </mat-form-field>
-  <mat-form-field>
-    <mat-label>Type brandstof</mat-label>
-    <mat-select>
-      <mat-option value="one">Benzine</mat-option>
-      <mat-option value="two">Diesel</mat-option>
-      <mat-option value="two">Elektrisch</mat-option>
-    </mat-select>
-  </mat-form-field>
-<!-- ------------------------------------------------------------ -->
-  <mat-form-field>
-    <mat-label>Voer een datum in</mat-label>
-    <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
-      <input matStartDate formControlName="start" placeholder="Start date" />
-      <input matEndDate formControlName="end" placeholder="End date" />
-    </mat-date-range-input>
-    <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-date-range-picker #picker></mat-date-range-picker>
+<section class="background">
+	<h2>CO₂-Registratieformulier</h2>
+	<form [formGroup]="form">
+		<section class="flex-container">
+			<section>
+				<p>Maandag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Ma</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afma"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
 
-    @if (range.controls.start.hasError('matStartDateInvalid')) {
-    <mat-error>Ongeldig startdatum</mat-error>
-    } @if (range.controls.end.hasError('matEndDateInvalid')) {
-    <mat-error>Ongeldig einddatum</mat-error>
-    }
-  </mat-form-field>
-</section>
-<!-- ------------------------------------------------------------ -->
-<section class = "selectType">
-  <mat-radio-group aria-label="Select an option">
-  <mat-radio-button value="1">Zakelijk</mat-radio-button>
-  <mat-radio-button value="2">Woon-werk</mat-radio-button>
-</mat-radio-group>
-</section>
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="ma-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
 
-<!-- ------------------------------------------------------------ -->
+			<section>
+				<p>Dinsdag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Di</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afdi"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
 
-<section class="example-button-row">
-    <button mat-flat-button>Verstuur</button>
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="di-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
+
+			<section>
+				<p>Woensdag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Wo</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afwo"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="wo-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
+
+			<section>
+				<p>Donderdag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Do</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afdo"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="do-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
+
+			<section>
+				<p>Vrijdag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Vr</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afvr"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="vr-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
+
+			<section>
+				<p>Zaterdag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Za</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afza"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="za-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
+
+			<section>
+				<p>Zondag</p>
+				<mat-form-field appearance="fill">
+					<mat-label>Afstand Zo</mat-label>
+					<input
+						matInput
+						type="number"
+						formControlName="afzo"
+						min="0"
+						max="200"
+					/>
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Soort voertuig</mat-label>
+					<mat-select formControlName="zo-brandstof">
+						<mat-option value="diesel">Diesel</mat-option>
+						<mat-option value="elektrisch">Elektrisch</mat-option>
+						<mat-option value="benzine">Benzine</mat-option>
+					</mat-select>
+				</mat-form-field>
+			</section>
+		</section>
+	</form>
+
+	<mat-form-field class="date">
+		<mat-label>Voer een datum in</mat-label>
+		<mat-date-range-input
+			[formGroup]="range"
+			[rangePicker]="picker"
+		>
+			<input
+				matStartDate
+				formControlName="start"
+				placeholder="Start date"
+			/>
+			<input
+				matEndDate
+				formControlName="end"
+				placeholder="End date"
+			/>
+		</mat-date-range-input>
+		<mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+		<mat-datepicker-toggle
+			matIconSuffix
+			[for]="picker"
+		></mat-datepicker-toggle>
+		<mat-date-range-picker #picker></mat-date-range-picker>
+
+		@if (range.controls.start.hasError('matStartDateInvalid')) {
+			<mat-error>Ongeldig startdatum</mat-error>
+		}
+		@if (range.controls.end.hasError('matEndDateInvalid')) {
+			<mat-error>Ongeldig einddatum</mat-error>
+		}
+	</mat-form-field>
+
+	<mat-radio-group
+		class="selectType"
+		aria-label="Select an option"
+	>
+		<mat-radio-button value="1">Zakelijk</mat-radio-button>
+		<mat-radio-button value="2">Woon-werk</mat-radio-button>
+	</mat-radio-group>
+
+	<section class="example-button-row">
+		<button
+			mat-flat-button
+			(click)="tripSubmit()"
+		>
+			Verstuur
+		</button>
+	</section>
 </section>
