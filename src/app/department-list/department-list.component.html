@@ -3,12 +3,18 @@
     
     <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef>Afdelingen</th>
-        <td mat-cell *matCellDef="let department"> {{department.name}}</td>
+        <td mat-cell *matCellDef="let department"> 
+            <mat-form-field class="formfield">
+                <mat-label>{{department.name}}</mat-label>
+                <input matInput #newNameInput maxlength="100" [placeholder]="department.name"
+                [(ngModel)]="newNames[department.name]">
+             </mat-form-field> 
+        </td>
     </ng-container>
 
     <ng-container matColumnDef="change">
         <th mat-header-cell *matHeaderCellDef>Aanpassen</th>
-        <td mat-cell *matCellDef="let department"> <button type="submit" mat-flat-button class="fullWidth">Pas aan</button></td>
+        <td mat-cell *matCellDef="let department"> <button mat-button (click)="openDialog(department)">Pas aan</button></td>
     </ng-container>
 
     <ng-container matColumnDef="remove">

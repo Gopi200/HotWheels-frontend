@@ -1,5 +1,5 @@
 /**
- * robin heef mij geholpen.
+ * Robin heef mij geholpen.
  * @author Robin Walthuis
  * @author Noah Benabdallah
  */
