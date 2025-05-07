@@ -31,7 +31,7 @@ export class DepartmentListService {
 	 * @author Noah Benabdallah
 	 */
 	public async updateDepartments(oldName: string, newName: string): Promise<UpdateDepartmentData>{
-		const body = { oldName, newName };
+		const body: UpdateDepartmentList = { oldName, newName };
 
 		const response: UpdateDepartmentList = await firstValueFrom(
 			this.httpClient.put<UpdateDepartmentList>(
