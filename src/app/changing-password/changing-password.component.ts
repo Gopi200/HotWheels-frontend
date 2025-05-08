@@ -88,7 +88,7 @@ export class ChangingPasswordComponent {
 	 */
 	private handleResponse(response: number): void {
 		if (response === 200) {
-			this.matSnackBar.open("Wachtwoord succesvol verandert", "Sluiten", { duration: 3000, verticalPosition: "top" });
+			this.matSnackBar.open("Wachtwoord succesvol veranderd", "Sluiten", { duration: 3000, verticalPosition: "top" });
 		} else if (response === 400) {
 			this.matSnackBar.open("Ongeldige wachtwoord gegevens", "Sluiten", { duration: 3000, verticalPosition: "top" });
 		} else if (response === 500) {
