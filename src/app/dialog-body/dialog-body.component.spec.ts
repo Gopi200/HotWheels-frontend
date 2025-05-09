@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
 import { DialogBodyComponent } from "./dialog-body.component";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 describe("DialogBodyComponent", () => {
   let component: DialogBodyComponent;
@@ -8,7 +8,11 @@ describe("DialogBodyComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DialogBodyComponent]
+      imports: [DialogBodyComponent],
+      providers: [
+        { provide: MatDialogRef, useValue: {} },
+        { provide: MAT_DIALOG_DATA, useValue: {} }
+      ]
     })
     .compileComponents();
 
