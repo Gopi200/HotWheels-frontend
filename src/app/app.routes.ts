@@ -8,11 +8,13 @@ import { AccountListComponent } from "./accountlist/accountlist.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { YearreportComponent } from "./yearreport/yearreport.component";
 import { AccountcreationComponent } from "./accountcreation/accountcreation.component";
+import { TripHistoryComponent } from "./trip-history/trip-history.component";
 
 export const routes: Routes = [
 	{ path: "login", component: LoginComponent },
 	{ path: "", component: DashboardComponent },
 	{ path: "rit-registratie", component: UnderConstructionComponent },
+	{ path: "ritten-historie", component: TripHistoryComponent },
 	{ path: "auto-uitleen", component: UnderConstructionComponent },
 	{ path: "privacybeleid", component: PrivacyPolicyComponent },
 	{ path: "verander-wachtwoord", component: UnderConstructionComponent },
