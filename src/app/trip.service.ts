@@ -89,8 +89,8 @@ export class TripService {
 	 * @author Robin Walthuis
 	 */
 	public async updateTrips(pageNumber: number, pageSize: number): Promise<void> {
-		console.log("Updating trips")
-		
+		console.log("Updating trips");
+
 		while ((pageNumber + 2) * pageSize > this.trips.length && this.trips.length < this.tripAmount) {
 			const status: number = await this.getTrips();
 
