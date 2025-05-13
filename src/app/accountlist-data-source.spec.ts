@@ -27,9 +27,8 @@ describe("AccountListDataSource", () => {
 	});
 
 	it("should load accounts and return a status code", async () => {
-		userServiceMock.updateAccounts.and.returnValue(Promise.resolve(200));
-		const status: number = await dataSource.loadAccounts(1, 10);
-		expect(status).toBe(200);
+		userServiceMock.updateAccounts.and.returnValue(Promise.resolve());
+		await dataSource.loadAccounts(1, 10);
 		expect(userServiceMock.updateAccounts).toHaveBeenCalledWith(1, 10);
 	});
 });

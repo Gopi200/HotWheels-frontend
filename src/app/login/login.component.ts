@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject, signal, WritableSignal } from "@angular/core";
+import { ChangeDetectionStrategy, Component, signal, WritableSignal } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
-import { UserService } from "../user.service";
 import { RequestLoginData, ResponseData } from "../userdata.model";
 import { Router } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { AuthService } from "../auth.service";
 
 @Component({
 	selector: "app-login",
@@ -17,10 +17,10 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent {
-	private loginService: UserService = inject(UserService);
 	public hide: WritableSignal<boolean> = signal(true);
 
 	public constructor(
+		private authService: AuthService,
 		private router: Router,
 		private matSnackBar: MatSnackBar
 	) {}
@@ -90,7 +90,7 @@ export class LoginComponent {
 	 */
 	private async submitLogin(email: string, password: string): Promise<ResponseData> {
 		const loginData: RequestLoginData = new RequestLoginData(email, password);
-		return await this.loginService.loginRequest(loginData);
+		return await this.authService.loginRequest(loginData);
 	}
 
 	/**

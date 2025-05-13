@@ -31,8 +31,7 @@ export class AccountListDataSource implements DataSource<AccountListInterface> {
 	 * @returns a status code.
 	 * @author Finn Tigchelaar
 	 */
-	public async loadAccounts(pageNumber: number, pageSize: number): Promise<number> {
-		const status: number = await this.userService.updateAccounts(pageNumber, pageSize);
-		return status;
+	public async loadAccounts(pageNumber: number, pageSize: number): Promise<void> {
+		await this.userService.updateAccounts(pageNumber, pageSize);
 	}
 }

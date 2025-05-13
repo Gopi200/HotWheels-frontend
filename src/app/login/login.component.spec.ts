@@ -3,25 +3,26 @@ import { LoginComponent } from "./login.component";
 import { ReactiveFormsModule } from "@angular/forms";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { Router } from "@angular/router";
-import { UserService } from "../user.service";
 import { RequestLoginData, ResponseData } from "../userdata.model";
 import { MatSnackBarModule } from "@angular/material/snack-bar";
 import { HarnessLoader } from "@angular/cdk/testing";
 import { TestbedHarnessEnvironment } from "@angular/cdk/testing/testbed";
 import { MatFormFieldHarness } from "@angular/material/form-field/testing";
 import { MatInputHarness } from "@angular/material/input/testing";
+import { AuthService } from "../auth.service";
+import { provideHttpClient, withFetch } from "@angular/common/http";
 
 describe("LoginComponent", () => {
 	let component: LoginComponent;
 	let fixture: ComponentFixture<LoginComponent>;
 	let loader: HarnessLoader;
-	let userServiceSpy: jasmine.SpyObj<UserService>;
+	let authServiceSpy: jasmine.SpyObj<AuthService>;
 	let routerSpy: jasmine.SpyObj<Router>;
 	let snackBarSpy: jasmine.SpyObj<MatSnackBar>;
 
 	beforeEach(async () => {
 		// Create spies for the dependencies
-		userServiceSpy = jasmine.createSpyObj("UserService", ["loginRequest"]);
+		authServiceSpy = jasmine.createSpyObj("AuthService", ["loginRequest"]);
 		routerSpy = jasmine.createSpyObj("Router", ["navigate"]);
 		snackBarSpy = jasmine.createSpyObj("MatSnackBar", ["open"]);
 
@@ -33,9 +34,10 @@ describe("LoginComponent", () => {
 				LoginComponent // Import the standalone LoginComponent
 			],
 			providers: [
-				{ provide: UserService, useValue: userServiceSpy }, // Provide the mocked UserService
+				{ provide: AuthService, useValue: authServiceSpy }, // Provide the mocked UserService
 				{ provide: Router, useValue: routerSpy }, // Provide the mocked Router
-				{ provide: MatSnackBar, useValue: snackBarSpy } // Provide the mocked MatSnackBar
+				{ provide: MatSnackBar, useValue: snackBarSpy }, // Provide the mocked MatSnackBar
+				provideHttpClient(withFetch())
 			]
 		}).compileComponents();
 
@@ -82,7 +84,7 @@ describe("LoginComponent", () => {
 	it("should call submitLogin and handleResponse on valid input", async () => {
 		// Test handleSubmitButton with valid input
 		const mockResponse: ResponseData = new ResponseData(200, { role: "ADMIN" });
-		userServiceSpy.loginRequest.and.returnValue(Promise.resolve(mockResponse));
+		authServiceSpy.loginRequest.and.returnValue(Promise.resolve(mockResponse));
 
 		// Set form values indirectly
 		component.loginForm.setValue({ email: "test@example.com", password: "Password123" });
@@ -90,7 +92,7 @@ describe("LoginComponent", () => {
 		await component.handleSubmitButton();
 
 		// Verify that loginFetchRequest and navigation were called
-		expect(userServiceSpy.loginRequest).toHaveBeenCalledWith(jasmine.any(RequestLoginData));
+		expect(authServiceSpy.loginRequest).toHaveBeenCalledWith(jasmine.any(RequestLoginData));
 		expect(routerSpy.navigate).toHaveBeenCalledWith(["/"]);
 	});
 
@@ -101,7 +103,7 @@ describe("LoginComponent", () => {
 		await component.handleSubmitButton();
 
 		// Verify that loginFetchRequest, navigation, and snackbar were not called
-		expect(userServiceSpy.loginRequest).not.toHaveBeenCalled();
+		expect(authServiceSpy.loginRequest).not.toHaveBeenCalled();
 		expect(routerSpy.navigate).not.toHaveBeenCalled();
 		expect(snackBarSpy.open).not.toHaveBeenCalled();
 	});

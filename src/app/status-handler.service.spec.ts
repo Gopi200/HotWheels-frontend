@@ -23,9 +23,9 @@ describe("StatusHandlerService", () => {
 	});
 
 	it("should log the user out on status 401", () => {
-		spyOn(service["userService"], "logOut").and.stub();
+		spyOn(service["authService"], "logOut").and.stub();
 		service.defaultStatusHandler(401);
-		expect(service["userService"].logOut).toHaveBeenCalled();
+		expect(service["authService"].logOut).toHaveBeenCalled();
 	});
 
 	it("should open a snackbar on status 500", () => {

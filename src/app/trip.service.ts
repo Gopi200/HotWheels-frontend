@@ -89,6 +89,8 @@ export class TripService {
 	 * @author Robin Walthuis
 	 */
 	public async updateTrips(pageNumber: number, pageSize: number): Promise<void> {
+		console.log("Updating trips")
+		
 		while ((pageNumber + 2) * pageSize > this.trips.length && this.trips.length < this.tripAmount) {
 			const status: number = await this.getTrips();
 
@@ -100,7 +102,6 @@ export class TripService {
 
 		this.tripSubject.next(
 			this.trips.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize).map((trip) => {
-				console.log(trip.business);
 				return { business: trip.business ? "Zakelijk" : "Woon-werk", date: new Date(trip.date * 1000).toLocaleDateString(), distance: trip.distance, emissionType: trip.emissionType };
 			})
 		);
