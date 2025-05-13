@@ -6,7 +6,7 @@ import pluginTs from "typescript-eslint";
 import pluginDecorator from "eslint-plugin-decorator-position";
 import pluginAngular from "angular-eslint";
 import pluginJsdoc from "eslint-plugin-jsdoc";
-import eslintConfigPretter from "eslint-config-prettier";
+import eslintConfigPrettier from "eslint-config-prettier";
 
 export default pluginTs.config(
   {
@@ -25,7 +25,7 @@ export default pluginTs.config(
       ...pluginTs.configs.recommended,
       ...pluginTs.configs.stylistic,
       ...pluginAngular.configs.tsRecommended,
-      eslintConfigPretter
+      eslintConfigPrettier
     ],
     processor: pluginAngular.processInlineTemplates,
     rules: {
@@ -61,8 +61,7 @@ export default pluginTs.config(
         "warn",
         {
           "variableDeclaration": true,
-          "memberVariableDeclaration": true,
-          "propertyDeclaration": true
+          "memberVariableDeclaration": true
         }
       ],
       "@typescript-eslint/no-empty-function": [
@@ -169,7 +168,10 @@ export default pluginTs.config(
             FunctionExpression: false,
             MethodDefinition: true
           },
+          exemptEmptyFunctions: true,
           checkConstructors: false,
+          checkGetters: false,
+          checkSetters: false,
           enableFixer: false
         }
       ],
@@ -211,5 +213,15 @@ export default pluginTs.config(
       ...pluginAngular.configs.templateRecommended,
       ...pluginAngular.configs.templateAccessibility,
     ]
+  },
+  {
+    files: ["**/*.config.ts"],
+    rules: {
+      "jsdoc/require-jsdoc": "off",
+      "jsdoc/check-values": "off",
+      "jsdoc/no-restricted-syntax": "off",
+      "jsdoc/sort-tags": "off",
+      "@typescript-eslint/naming-convention": "off"
+    }
   }
 );
