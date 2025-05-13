@@ -4,6 +4,7 @@ import { HttpResponse } from "@angular/common/http";
 import { RequestHandlerService } from "./request-handler.service";
 import { AccountListInterface } from "./accountlist";
 import { BehaviorSubject } from "rxjs";
+import { ChangePassword, ResponsePasswordInterface } from "./changepassword.model";
 import { RequestAccountCreation, ResponseAccountData, ResponseAccountInterface } from "./accountcreation.model";
 
 @Injectable({
@@ -16,6 +17,18 @@ export class UserService {
 	private accountSubject: BehaviorSubject<AccountListInterface[]> = new BehaviorSubject<AccountListInterface[]>([]);
 
 	public constructor(private requestHandlerService: RequestHandlerService) {}
+
+	/**
+	 * Updates the password in the database.
+	 * @param passwordData is an object with the different passwords.
+	 * @returns a statuscode.
+	 * @author Finn Tigchelaar
+	 */
+	public async updatePassword(passwordData: ChangePassword): Promise<number> {
+		const response: HttpResponse<ResponsePasswordInterface> = await this.requestHandlerService.fetch("/employee/password", "PATCH", { body: passwordData });
+		console.log(response.status);
+		return response.status;
+	}
 
 	/**
 	 * Sends a request to the backend to create a new account.

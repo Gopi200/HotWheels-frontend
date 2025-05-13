@@ -7,6 +7,7 @@ import { DepartmentListComponent } from "./department-list/department-list.compo
 import { AccountListComponent } from "./accountlist/accountlist.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { YearreportComponent } from "./yearreport/yearreport.component";
+import { ChangingPasswordComponent } from "./changing-password/changing-password.component";
 import { AccountcreationComponent } from "./accountcreation/accountcreation.component";
 
 export const routes: Routes = [
@@ -15,7 +16,7 @@ export const routes: Routes = [
 	{ path: "rit-registratie", component: UnderConstructionComponent },
 	{ path: "auto-uitleen", component: UnderConstructionComponent },
 	{ path: "privacybeleid", component: PrivacyPolicyComponent },
-	{ path: "verander-wachtwoord", component: UnderConstructionComponent },
+	{ path: "verander-wachtwoord", component: ChangingPasswordComponent },
 	{ path: "afdeling-statistieken", component: UnderConstructionComponent },
 	{ path: "admin/accountlijst", component: AccountListComponent },
 	{ path: "admin/accountlijst/admin/account-afdeling-aanmaken", component: AccountcreationComponent },
