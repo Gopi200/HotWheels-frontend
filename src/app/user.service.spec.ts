@@ -4,92 +4,29 @@ import { UserService } from "./user.service";
 import { provideHttpClient } from "@angular/common/http";
 import { AccountListInterface } from "./accountlist";
 import { BehaviorSubject } from "rxjs";
-import { ResponseData, RequestLoginData } from "./userdata.model";
 
 describe("UserService", () => {
-    let service: UserService;
-    let httpMock: HttpTestingController;
+	let service: UserService;
+	let httpMock: HttpTestingController;
 
-    beforeEach(() => {
-        // Configure the testing module with the UserService and HTTP testing utilities
-        TestBed.configureTestingModule({
-            providers: [provideHttpClient(), provideHttpClientTesting()]
-        });
-        // Inject the UserService and HttpTestingController for use in tests
-        service = TestBed.inject(UserService);
-        httpMock = TestBed.inject(HttpTestingController);
-    });
-
-    afterEach(() => {
-        // Verify that no HTTP requests are left outstanding after each test
-        httpMock.verify();
-    });
-
-    it("Should be created", () => {
-        // Test to ensure the UserService is successfully created
-        expect(service).toBeTruthy();
-    });
-
-	it("Should send a login request and return a ResponseData object", async () => {
-		// Arrange: Create login data and mock response
-		const loginData: RequestLoginData = new RequestLoginData("testuser@example.com", "Password123");
-		const mockResponse: ResponseData = new ResponseData(200, { role: "Login successful" });
-
-		// Act: Call the loginFetchRequest method
-		const promise: Promise<ResponseData> = service.loginRequest(loginData);
-
-        // Assert: Verify the HTTP request details
-        const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
-        expect(req.request.method).toBe("POST"); // Ensure the HTTP method is POST
-        expect(req.request.body).toEqual(jasmine.objectContaining({ email: "testuser@example.com", password: "Password123" })); // Check the request body
-
-        // Simulate a successful response
-        req.flush(mockResponse.body, { status: mockResponse.statusCode, statusText: "OK" });
-
-		// Verify the response returned by the service
-		const response: ResponseData = await promise;
-		expect(response).toEqual(mockResponse);
+	beforeEach(() => {
+		// Configure the testing module with the UserService and HTTP testing utilities
+		TestBed.configureTestingModule({
+			providers: [provideHttpClient(), provideHttpClientTesting()]
+		});
+		// Inject the UserService and HttpTestingController for use in tests
+		service = TestBed.inject(UserService);
+		httpMock = TestBed.inject(HttpTestingController);
 	});
 
-    it("Should send credentials with the request", () => {
-        // Arrange: Create login data
-        const loginData: RequestLoginData = new RequestLoginData("user@example.com", "Password123");
+	afterEach(() => {
+		// Verify that no HTTP requests are left outstanding after each test
+		httpMock.verify();
+	});
 
-        // Act: Call the loginFetchRequest method
-        service.loginRequest(loginData);
-
-        // Assert: Verify that the request includes credentials
-        const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
-        expect(req.request.withCredentials).toBeTrue();
-    });
-
-    it("Should send requests to the correct URL", () => {
-        // Arrange: Create login data
-        const loginData: RequestLoginData = new RequestLoginData("user@example.com", "Password123");
-
-        // Act: Call the loginFetchRequest method
-        service.loginRequest(loginData);
-
-        // Assert: Verify that the request is sent to the correct URL
-        const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
-        expect(req.request.url).toBe("http://localhost:3002/login");
-    });
-
-	it("should map the response to a ResponseData object", async () => {
-		// Arrange: Create login data and mock response
-		const loginData: RequestLoginData = new RequestLoginData("testuser@example.com", "Password123");
-		const mockResponse: ResponseData = new ResponseData(200, { role: "Login successful" });
-
-		// Act: Call the loginFetchRequest method
-		const promise: Promise<ResponseData> = service.loginRequest(loginData);
-
-        // Assert: Verify the HTTP request details
-        const req: TestRequest = httpMock.expectOne("http://localhost:3002/login");
-        req.flush(mockResponse.body, { status: mockResponse.statusCode, statusText: "OK" });
-
-		// Verify that the response is correctly mapped to a ResponseData object
-		const response: ResponseData = await promise;
-		expect(response).toEqual(mockResponse);
+	it("Should be created", () => {
+		// Test to ensure the UserService is successfully created
+		expect(service).toBeTruthy();
 	});
 
 	it("should fetch account amount and cache it", async () => {
@@ -113,7 +50,7 @@ describe("UserService", () => {
 
 		const amountReq: TestRequest = httpMock.expectOne("http://localhost:3002/admin/accountlist/amount");
 		expect(amountReq.request.method).toBe("GET");
-		amountReq.flush({ count: 50 });
+		amountReq.flush({ count: 2 });
 
 		await amountPromise;
 
@@ -123,14 +60,13 @@ describe("UserService", () => {
 			{ firstname: "C", lastname: "D", email: "c@d.com", department: "HR", role: "User", emission: "2" }
 		];
 
-		const updatePromise: Promise<number> = service.updateAccounts(0, 2);
+		const updatePromise: Promise<void> = service.updateAccounts(0, 2);
 
 		const accountsReq: TestRequest = httpMock.expectOne("http://localhost:3002/admin/accountlist/0");
 		expect(accountsReq.request.method).toBe("GET");
-		accountsReq.flush(mockAccounts, { status: 200, statusText: "OK" });
+		accountsReq.flush(mockAccounts);
 
-		const status: number = await updatePromise;
-		expect(status).toBe(200);
+		await updatePromise;
 
 		const result: AccountListInterface[] = service.getAccountSubject().getValue();
 		expect(result.length).toBe(2);

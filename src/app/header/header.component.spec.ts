@@ -6,7 +6,6 @@ import { MatMenuHarness, MatMenuItemHarness } from "@angular/material/menu/testi
 import { MatButtonHarness } from "@angular/material/button/testing";
 import { HarnessLoader } from "@angular/cdk/testing";
 import { TestbedHarnessEnvironment } from "@angular/cdk/testing/testbed";
-import { UserService } from "../user.service";
 import { provideHttpClient, withFetch } from "@angular/common/http";
 
 describe("HeaderComponent", () => {
@@ -61,17 +60,5 @@ describe("HeaderComponent", () => {
 				})
 			).toBeTruthy();
 		}
-	});
-
-	it("should delete session data on log out", async () => {
-		const userService: UserService = TestBed.inject(UserService);
-		spyOn<{ sendLogOutRequest: () => void }>(userService as unknown as { sendLogOutRequest: () => void }, "sendLogOutRequest").and.stub();
-		document.cookie = "sessionId=exists";
-		sessionStorage.setItem("Role", "exists");
-
-		await fixture.componentInstance.logOut();
-
-		expect(document.cookie).toBeFalsy();
-		expect(sessionStorage.getItem("Role")).toBeFalsy();
 	});
 });

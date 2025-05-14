@@ -36,22 +36,24 @@ describe("TripService", () => {
 		expect(req.request.method).toBe("GET");
 	});
 
-	it("should get trips if there are none cached", () => {
+	it("should get trips if there are none cached", fakeAsync(() => {
 		service["tripAmount"] = 10;
 		service.getRecentTripRows(5);
+		tick();
 		const req: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trips/0");
 		expect(req.request.method).toBe("GET");
-	});
+	}));
 
-	it("should get trips if there are not enough cached", () => {
+	it("should get trips if there are not enough cached", fakeAsync(() => {
 		service["tripAmount"] = 60;
 		service["trips"] = Array.from({ length: 50 }, () => {
 			return dummyTrips[0];
 		});
 		service.getRecentTripRows(55);
+		tick();
 		const req: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trips/1");
 		expect(req.request.method).toBe("GET");
-	});
+	}));
 
 	it("should return the specified amount of trips", async () => {
 		service["tripAmount"] = 5;
@@ -70,6 +72,7 @@ describe("TripService", () => {
 	it("should populate the trips array until the requested amount is reached", fakeAsync(async () => {
 		service["tripAmount"] = 60;
 		const tripRowsPromise: Promise<TripRow[]> = service.getRecentTripRows(55);
+		tick();
 		const req1: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trips/0");
 		req1.flush(
 			Array.from({ length: 50 }, () => {
@@ -87,4 +90,19 @@ describe("TripService", () => {
 		expect(service["trips"].length).toBe(60);
 		expect(tripRows.length).toBe(55);
 	}));
+
+	it("Should give different data depending on the page", () => {
+		service["tripAmount"] = 5;
+		service["trips"] = dummyTrips;
+		service.updateTrips(0, 2);
+		const trips1: TripRow[] = service.getTripSubject().getValue();
+
+		expect(trips1.length).toBe(2);
+
+		service.updateTrips(1, 2);
+		const trips2: TripRow[] = service.getTripSubject().getValue();
+
+		expect(trips2.length).toBe(2);
+		expect(trips2).not.toEqual(trips1);
+	});
 });

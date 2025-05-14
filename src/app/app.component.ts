@@ -43,13 +43,15 @@ export class AppComponent {
 	 */
 	private checkForSessionId(): void {
 		const cookies: string[] = document.cookie.split(";");
-		cookies.forEach((cookie) => {
-			const splitCookie: string[] = cookie.trim().split("=");
+
+		for (let i: number = 0; i < cookies.length; i++) {
+			const splitCookie: string[] = cookies[i].trim().split("=");
 
 			if (splitCookie[0] === "sessionId") {
 				return;
 			}
-		});
+		}
+
 		this.router.navigate(["/login"]);
 	}
 }

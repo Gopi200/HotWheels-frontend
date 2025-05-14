@@ -3,6 +3,7 @@ import { RequestHandlerService } from "./request-handler.service";
 import { Trip, TripRow } from "./trip";
 import { HttpResponse } from "@angular/common/http";
 import { StatusHandlerService } from "./status-handler.service";
+import { BehaviorSubject } from "rxjs";
 
 @Injectable({
 	providedIn: "root"
@@ -11,6 +12,7 @@ export class TripService {
 	private trips: Trip[] = [];
 	private tripSetLength: number = 50;
 	private tripAmount: number = -1;
+	private tripSubject: BehaviorSubject<TripRow[]> = new BehaviorSubject<TripRow[]>([]);
 
 	public constructor(
 		private requestHandlerService: RequestHandlerService,
@@ -44,13 +46,7 @@ export class TripService {
 	 * @author Robin Walthuis
 	 */
 	public async getRecentTripRows(amount: number): Promise<TripRow[]> {
-		if (this.tripAmount === -1) {
-			await this.getTripAmount();
-		}
-
-		if (amount > this.tripAmount) {
-			amount = this.tripAmount;
-		}
+		amount = Math.min(amount, await this.getTripAmount());
 
 		while (this.trips.length < amount) {
 			const status: number = await this.getTrips();
@@ -64,20 +60,59 @@ export class TripService {
 		const requestedTrips: Trip[] = this.trips.slice(0, amount);
 
 		return requestedTrips.map((trip) => {
-			return { business: trip.business ? "Zakelijk" : "Woon-werk", date: new Date(trip.date).toLocaleDateString(), distance: trip.distance };
+			return { business: trip.business ? "Zakelijk" : "Woon-werk", date: new Date(trip.date * 1000).toLocaleDateString(), distance: trip.distance, emissionType: trip.emissionType };
 		});
 	}
 
 	/**
 	 * Gets the amount of trips the current user has.
+	 * @returns The amount of trips the user has.
 	 * @author Robin Walthuis
 	 */
-	private async getTripAmount(): Promise<void> {
-		const response: HttpResponse<{ amount: number }> = await this.requestHandlerService.fetch("/employee/trips/amount", "GET");
-		this.statusHandlerService.defaultStatusHandler(response.status);
+	public async getTripAmount(): Promise<number> {
+		if (this.tripAmount === -1) {
+			const response: HttpResponse<{ amount: number }> = await this.requestHandlerService.fetch("/employee/trips/amount", "GET");
+			this.statusHandlerService.defaultStatusHandler(response.status);
 
-		if (response.body?.amount) {
-			this.tripAmount = response.body.amount;
+			if (response.body?.amount) {
+				this.tripAmount = response.body.amount;
+			}
 		}
+
+		return this.tripAmount;
+	}
+
+	/**
+	 * Gets sets of trips until either all the the trips have been retrieved or the requested page is ready to be displayed.
+	 * @param pageNumber Is the number of the page.
+	 * @param pageSize Is the size of the page.
+	 * @author Robin Walthuis
+	 */
+	public async updateTrips(pageNumber: number, pageSize: number): Promise<void> {
+		console.log("Updating trips");
+
+		while ((pageNumber + 2) * pageSize > this.trips.length && this.trips.length < this.tripAmount) {
+			const status: number = await this.getTrips();
+
+			if (status !== 200) {
+				this.statusHandlerService.defaultStatusHandler(status);
+				break;
+			}
+		}
+
+		this.tripSubject.next(
+			this.trips.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize).map((trip) => {
+				return { business: trip.business ? "Zakelijk" : "Woon-werk", date: new Date(trip.date * 1000).toLocaleDateString(), distance: trip.distance, emissionType: trip.emissionType };
+			})
+		);
+	}
+
+	/**
+	 * Gets the trip behavior subject.
+	 * @returns The trip behavior subject
+	 * @author Robin Walthuis
+	 */
+	public getTripSubject(): BehaviorSubject<TripRow[]> {
+		return this.tripSubject;
 	}
 }
