@@ -13,7 +13,7 @@ import { TripComponent } from "./trip/trip.component";
 export const routes: Routes = [
 	{ path: "login", component: LoginComponent },
 	{ path: "", component: DashboardComponent },
-	{ path: "rit-registratie", component: TripComponent},
+	{ path: "rit-registratie", component: TripComponent },
 	{ path: "auto-uitleen", component: UnderConstructionComponent },
 	{ path: "privacybeleid", component: PrivacyPolicyComponent },
 	{ path: "verander-wachtwoord", component: UnderConstructionComponent },

@@ -1,82 +1,42 @@
-// :host {
-//   display: flex;
-//   flex-direction: column;
-//   align-items: flex-start;
-// }
-
-// .mat-mdc-radio-button ~ .mat-mdc-radio-button {
-//   margin-left: 16px;
-// }
-
-// .tripcontainer {
-//   margin: auto;
-// }
-
-// .selectType {
-//   margin: auto;
-// }
-
-// h2 {
-//   margin: auto;
-// }
-
-// .example-button-row {
-//   margin: auto;
-// }
-
-.flex-container {
+#day-section {
 	display: flex;
+	flex-direction: row;
 	flex-wrap: wrap;
-	justify-content: center;
 	gap: 24px;
 	padding: 16px;
-}
-
-.flex-container > section {
-	background-color: rgba(255, 255, 255, 0.1);
-	width: 280px;
-	padding: 16px;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	justify-content: center;
 }
 
 h2 {
 	text-align: center;
-	color: white;
 	margin-bottom: 24px;
-	font-size: 32px;
 }
 
 .background {
-	background-color: rgba(96, 94, 94, 0.61);
-	max-width: 1200px;
+	background-color: var(--mat-sys-surface-container-highest);
 	margin: 0 auto;
 	padding: 32px;
 	border-radius: 12px;
 	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
-.date {
-	display: block;
-	width: 300px;
-	margin: 32px auto;
+#calendar-section {
+	width: 400px;
 }
 
-.example-button-row {
+#submit-button {
 	display: flex;
-	justify-content: flex-end;
-	margin-top: 24px;
-	padding-right: 32px;
+	align-items: flex-end;
 }
 
-mat-radio-group.selectType {
+#bottom-section {
+	margin-top: 50px;
 	display: flex;
-	justify-content: center;
-	gap: 24px;
-	margin-top: 24px;
+	flex-direction: row;
+	justify-content: space-between;
 }
 
-p{
-	text-align: center;
-	font-weight: 450;
+mat-radio-group {
+	display: flex;
+	flex-direction: column;
 }

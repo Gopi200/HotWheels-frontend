@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { HttpResponse } from "@angular/common/http";
-import { Trip, TripResponse, TripRow, TripSet } from "./trip";
+import { Trip, TripRow } from "./trip";
 import { RequestHandlerService } from "./request-handler.service";
 import { StatusHandlerService } from "./status-handler.service";
 
@@ -86,8 +86,8 @@ export class TripService {
 	 * @returns status code
 	 * @author Tin Nguyen
 	 */
-	public async tripRequest(tripData: Trip): Promise<TripResponse> {
-		const response: HttpResponse<TripSet> = await this.requestHandlerService.fetch("/trip", "POST", { body: tripData });
-		return new TripResponse(response.status, response.body!);
+	public async createTrips(tripData: Trip[]): Promise<void> {
+		const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch("/trip", "POST", { body: tripData });
+		this.statusHandlerService.defaultStatusHandler(response.status);
 	}
 }

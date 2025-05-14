@@ -1,76 +1,90 @@
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { MatSelectModule } from "@angular/material/select";
-import { MatInputModule } from "@angular/material/input";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { ChangeDetectionStrategy, Component, OnInit, QueryList, ViewChildren } from "@angular/core";
+import { FormsModule } from "@angular/forms";
 import { provideNativeDateAdapter } from "@angular/material/core";
-import { MatDatepickerModule } from "@angular/material/datepicker";
+import { DateRange, MatCalendar } from "@angular/material/datepicker";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatButtonModule } from "@angular/material/button";
+import { TripDayComponent } from "../trip-day/trip-day.component";
 import { TripService } from "../trip.service";
+import { Trip } from "../trip";
+import { MatCardModule } from "@angular/material/card";
 
 @Component({
 	selector: "app-trip",
-	imports: [MatFormFieldModule, MatInputModule, MatSelectModule, MatDatepickerModule, FormsModule, ReactiveFormsModule, MatRadioModule, MatButtonModule],
+	imports: [FormsModule, MatRadioModule, MatButtonModule, TripDayComponent, MatCardModule, MatCalendar],
 	changeDetection: ChangeDetectionStrategy.Default,
 	templateUrl: "./trip.component.html",
 	styleUrl: "./trip.component.scss",
 	providers: [provideNativeDateAdapter()]
 })
-export class TripComponent {
-	public readonly range = new FormGroup<{
-		start: FormControl<Date | null>;
-		end: FormControl<Date | null>;
-	}>({
-		start: new FormControl<Date | null>(null),
-		end: new FormControl<Date | null>(null)
-	});
-	public form: FormGroup = new FormGroup({
-		"afma": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"ma-brandstof": new FormControl(),
+export class TripComponent implements OnInit {
+	@ViewChildren(TripDayComponent)
+	private tripDays!: QueryList<TripDayComponent>;
+	public business?: boolean;
+	public selectedDate?: DateRange<Date>;
+	public weekdays: string[] = ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"];
+	public emissionTypes!: string[];
 
-		"afdi": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"di-brandstof": new FormControl(),
+	public constructor(private tripService: TripService) {}
 
-		"afwo": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"wo-brandstof": new FormControl(),
+	/**
+	 * Changes the selected date range in the date picker.
+	 * @param inputDate The date currently being selected.
+	 * @author Robin Walthuis
+	 */
+	public changeSelection(inputDate: Date): void {
+		inputDate.setDate(inputDate.getDate() - inputDate.getDay());
+		this.selectedDate = new DateRange<Date>(inputDate, new Date(inputDate.getTime() + 518400000));
+	}
 
-		"afdo": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"do-brandstof": new FormControl(),
+	/**
+	 * Validates whether non-optional values are entered correctly.
+	 * @returns A boolean of whether the inputs were valid.
+	 * @author Robin Walthuis
+	 */
+	private validateInput(): boolean {
+		let valid: boolean = true;
 
-		"afvr": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"vr-brandstof": new FormControl(),
+		if (!this.selectedDate) {
+			valid = false;
+			throw new Error("No date selected");
+		}
 
-		"afza": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"za-brandstof": new FormControl(),
+		if (this.business === undefined) {
+			valid = false;
+			throw new Error("No business selected");
+		}
 
-		"afzo": new FormControl(),
-		// eslint-disable-next-line @typescript-eslint/naming-convention
-		"zo-brandstof": new FormControl()
-	});
+		return valid;
+	}
 
-	public tripSubmit() {
-		const button = document.createElement("button");
-		document.body.appendChild(button);
+	/**
+	 * Submits the trips to the back-end.
+	 * @author Robin Walthuis
+	 */
+	public submitForm(): void {
+		const trips: Trip[] = [];
+
+		this.validateInput();
+
+		const startDate: number = Math.floor(this.selectedDate!.start!.getTime() / 1000);
+		let offset: number = 0;
+
+		for (const trip of this.tripDays) {
+			offset++;
+			const tripDayData: { emissionType: null | string; distance: null | number } = trip.form.value as { emissionType: null | string; distance: null | number };
+
+			if ((tripDayData.distance === null) !== (tripDayData.emissionType === null)) {
+				throw new Error("Both values for a date need to be filled");
+			} else if (tripDayData.distance !== null && tripDayData.emissionType !== null) {
+				trips.push({ date: startDate + offset * 86400, emissionType: tripDayData.emissionType, distance: tripDayData.distance, business: this.business! });
+			}
+		}
+
+		this.tripService.createTrips(trips);
+	}
+
+	public async ngOnInit(): Promise<void> {
+		this.emissionTypes = ["Diesel", "Elektrisch", "Benzine"];
 	}
 }
-
-
-
-	// public form: FormGroup<{ distance: FormControl; emissionType: FormControl; date: FormControl; business: FormControl }> = new FormGroup<{
-	// 	distance: FormControl;
-	// 	emissionType: FormControl;
-	// 	date: FormControl;
-	// 	business: FormControl;
-	// }>({
-	// 	distance: new FormControl(),
-	// 	emissionType: new FormControl(),
-	// 	date: new FormControl(),
-	// 	business: new FormControl()
-	// });
