@@ -40,8 +40,7 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	public async ngOnInit(): Promise<void> {
 		this.dataSource = new AccountListDataSource(this.userService);
 		this.accountAmount = await this.userService.getAccountAmount();
-		const status: number = await this.dataSource.loadAccounts(0, this.defaultPageSize);
-		this.handleError(status);
+		await this.dataSource.loadAccounts(0, this.defaultPageSize);
 	}
 
 	/**
@@ -50,28 +49,7 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	 */
 	public ngAfterViewInit(): void {
 		this.paginator.page.subscribe(() => {
-			this.dataSource.loadAccounts(this.paginator.pageIndex, this.paginator.pageSize).then((status) => this.handleError(status));
+			this.dataSource.loadAccounts(this.paginator.pageIndex, this.paginator.pageSize);
 		});
-	}
-
-	/**
-	 * Handles the error for the accountlist page.
-	 * @param status from the backend.
-	 * @author Finn Tigchelaar
-	 */
-	public handleError(status: number): void {
-		if (status === -1 || status === 200) {
-			return;
-		} else if (status === 401) {
-			this.userService.logOut();
-		} else if (status === 403) {
-			this.router.navigate(["/"]);
-		} else if (status === 204) {
-			this.matSnackBar.open("Er kon geen data worden opgehaald", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else if (status === 500) {
-			this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else {
-			this.matSnackBar.open("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		}
 	}
 }

@@ -1,16 +1,14 @@
 import { Injectable } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { Router } from "@angular/router";
-import { UserService } from "./user.service";
+import { AuthService } from "./auth.service";
 
 @Injectable({
 	providedIn: "root"
 })
 export class StatusHandlerService {
 	public constructor(
-		private router: Router,
 		private matSnackBar: MatSnackBar,
-		private userService: UserService
+		private authService: AuthService
 	) {}
 
 	/**
@@ -22,8 +20,7 @@ export class StatusHandlerService {
 		if (status === 200) {
 			return;
 		} else if (status === 401) {
-			this.userService.logOut();
-			this.router.navigate(["/login"]);
+			this.authService.logOut();
 		} else if (status === 500) {
 			this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
 		} else {

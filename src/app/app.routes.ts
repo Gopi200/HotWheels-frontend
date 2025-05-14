@@ -7,16 +7,19 @@ import { DepartmentListComponent } from "./department-list/department-list.compo
 import { AccountListComponent } from "./accountlist/accountlist.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { YearreportComponent } from "./yearreport/yearreport.component";
+import { ChangingPasswordComponent } from "./changing-password/changing-password.component";
 import { AccountcreationComponent } from "./accountcreation/accountcreation.component";
-import { TripComponent } from "./trip/trip.component";
+import { TripComponent } from "./trip-registration/trip-registration.component";
+import { TripHistoryComponent } from "./trip-history/trip-history.component";
 
 export const routes: Routes = [
 	{ path: "login", component: LoginComponent },
 	{ path: "", component: DashboardComponent },
 	{ path: "rit-registratie", component: TripComponent },
+	{ path: "ritten-historie", component: TripHistoryComponent },
 	{ path: "auto-uitleen", component: UnderConstructionComponent },
 	{ path: "privacybeleid", component: PrivacyPolicyComponent },
-	{ path: "verander-wachtwoord", component: UnderConstructionComponent },
+	{ path: "verander-wachtwoord", component: ChangingPasswordComponent },
 	{ path: "afdeling-statistieken", component: UnderConstructionComponent },
 	{ path: "admin/accountlijst", component: AccountListComponent },
 	{ path: "admin/accountlijst/admin/account-afdeling-aanmaken", component: AccountcreationComponent },

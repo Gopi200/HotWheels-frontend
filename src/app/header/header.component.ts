@@ -1,11 +1,11 @@
 import { Component } from "@angular/core";
 import { MatButtonModule } from "@angular/material/button";
-import { Router, RouterModule } from "@angular/router";
+import { RouterModule } from "@angular/router";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatIconModule } from "@angular/material/icon";
 import { CommonModule } from "@angular/common";
-import { UserService } from "../user.service";
+import { AuthService } from "../auth.service";
 
 @Component({
 	selector: "app-header",
@@ -16,17 +16,13 @@ import { UserService } from "../user.service";
 export class HeaderComponent {
 	protected role: string | null = sessionStorage.getItem("Role");
 
-	public constructor(
-		private userService: UserService,
-		private router: Router
-	) {}
+	public constructor(private authService: AuthService) {}
 
 	/**
 	 * Logs the user out and redirects them to the login page.
 	 * @author Robin Walthuis
 	 */
 	public async logOut(): Promise<void> {
-		await this.userService.logOut();
-		this.router.navigate(["/login"]);
+		await this.authService.logOut();
 	}
 }

@@ -13,8 +13,8 @@ import { MatCardModule } from "@angular/material/card";
 	selector: "app-trip",
 	imports: [FormsModule, MatRadioModule, MatButtonModule, TripDayComponent, MatCardModule, MatCalendar],
 	changeDetection: ChangeDetectionStrategy.Default,
-	templateUrl: "./trip.component.html",
-	styleUrl: "./trip.component.scss",
+	templateUrl: "./trip-registration.component.html",
+	styleUrl: "./trip-registration.component.scss",
 	providers: [provideNativeDateAdapter()]
 })
 export class TripComponent implements OnInit {
