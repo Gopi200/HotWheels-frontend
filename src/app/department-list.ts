@@ -22,8 +22,8 @@ export interface UpdateDepartmentList{
 }
 
 export class UpdateDepartmentData{
-	public oldName: string;
-	public newName: string;
+	private oldName: string;
+	private newName: string;
 
 	public constructor(oldName:string, newName:string) {
 		this.oldName = oldName;
