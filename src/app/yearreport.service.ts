@@ -10,7 +10,6 @@ export class YearreportService {
 	private apiUrl: string = "http://localhost:3002/admin/yearreport";
 
 	public constructor(private requestHandlerService: RequestHandlerService) {}
-	// public constructor(private http: HttpClient) { }
 
 	/**
 	 * @returns YearReportResponseData
