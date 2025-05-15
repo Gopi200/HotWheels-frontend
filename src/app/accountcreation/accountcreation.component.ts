@@ -26,7 +26,7 @@ export class AccountcreationComponent implements OnInit {
 	public constructor(
 		private router: Router,
 		private matSnackBar: MatSnackBar
-	) { }
+	) {}
 
 	/**
 	 * It is invoked only once when its instantiated.

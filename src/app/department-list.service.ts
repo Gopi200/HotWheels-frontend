@@ -27,18 +27,16 @@ export class DepartmentListService {
 	/**
 	 * @param oldName is the current name of the department
 	 * @param newName is the new input value.
-	 * @returns returns a new class 
+	 * @returns returns a new class
 	 * @author Noah Benabdallah
 	 */
-	public async updateDepartments(oldName: string, newName: string): Promise<UpdateDepartmentData>{
+	public async updateDepartments(oldName: string, newName: string): Promise<UpdateDepartmentData> {
 		const body: UpdateDepartmentList = { oldName, newName };
 
 		const response: UpdateDepartmentList = await firstValueFrom(
-			this.httpClient.put<UpdateDepartmentList>(
-				`http://localhost:3002/admin/department-list`, body,
-				{
-					withCredentials: true
-				})
+			this.httpClient.put<UpdateDepartmentList>(`http://localhost:3002/admin/department-list`, body, {
+				withCredentials: true
+			})
 		);
 		return new UpdateDepartmentData(response.oldName, response.newName);
 	}

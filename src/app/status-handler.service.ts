@@ -9,7 +9,7 @@ export class StatusHandlerService {
 	public constructor(
 		private matSnackBar: MatSnackBar,
 		private authService: AuthService
-	) { }
+	) {}
 
 	/**
 	 * Handles common http statuses.

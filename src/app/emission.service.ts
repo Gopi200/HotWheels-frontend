@@ -11,7 +11,7 @@ export class EmissionService {
 	public constructor(
 		private requestHandlerService: RequestHandlerService,
 		private statusHandlerService: StatusHandlerService
-	) { }
+	) {}
 
 	/**
 	 * Gets emission in KGCO2 and driven distance this year.

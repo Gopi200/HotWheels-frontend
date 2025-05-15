@@ -27,9 +27,12 @@ export class TripRegistrationComponent implements OnInit {
 	public weekdays: string[];
 	public emissionTypes!: string[];
 
-
-
-	public constructor(private tripService: TripService, private emissionService: EmissionService, private matSnackBar: MatSnackBar, @Inject(MAT_DATE_LOCALE) locale: string) {
+	public constructor(
+		private tripService: TripService,
+		private emissionService: EmissionService,
+		private matSnackBar: MatSnackBar,
+		@Inject(MAT_DATE_LOCALE) locale: string
+	) {
 		this.weekdays = this.generateWeekdays(locale);
 	}
 
@@ -40,7 +43,10 @@ export class TripRegistrationComponent implements OnInit {
 	 * @author Robin Walthuis
 	 */
 	private generateWeekdays(locale: string): string[] {
-		return Array.from({ length: 7 }, ((_, i) => { const dayName: string = new Date(1, 0, i).toLocaleString(locale, { weekday: "long" }); return dayName[0].toUpperCase() + dayName.slice(1); }));
+		return Array.from({ length: 7 }, (_, i) => {
+			const dayName: string = new Date(1, 0, i).toLocaleString(locale, { weekday: "long" });
+			return dayName[0].toUpperCase() + dayName.slice(1);
+		});
 	}
 
 	/**
