@@ -38,7 +38,7 @@ export class StatusHandlerService {
 		this.defaultStatusHandler(status);
 
 		if (status === 400) {
-			this.matSnackBar.open(`Ongeldig ${subject}`, "Sluiten", { duration: 3000, verticalPosition: "top" });
+			this.matSnackBar.open(`${subject} ongeldig`, "Sluiten", { duration: 3000, verticalPosition: "top" });
 		} else if (status === 409) {
 			this.matSnackBar.open(`${subject} bestaat al`, "Sluiten", { duration: 3000, verticalPosition: "top" });
 		}

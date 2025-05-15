@@ -1,22 +1,31 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { TripComponent } from "./trip-registration.component";
+import { TripRegistrationComponent } from "./trip-registration.component";
+import { provideHttpClient, withFetch } from "@angular/common/http";
 
-describe("TripComponent", () => {
-	let component: TripComponent;
-	let fixture: ComponentFixture<TripComponent>;
+describe("TripRegistrationComponent", () => {
+	let component: TripRegistrationComponent;
+	let fixture: ComponentFixture<TripRegistrationComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [TripComponent]
+			imports: [TripRegistrationComponent],
+			providers: [provideHttpClient(withFetch())]
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(TripComponent);
+		fixture = TestBed.createComponent(TripRegistrationComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
 
 	it("should create", () => {
 		expect(component).toBeTruthy();
+	});
+
+	it("Should create all correct weekdays", () => {
+		const generatedWeekdays: string[] = component["generateWeekdays"]("nl-NL");
+		const hardcodedWeekdays: string[] = ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"];
+
+		expect(generatedWeekdays).toEqual(hardcodedWeekdays);
 	});
 });

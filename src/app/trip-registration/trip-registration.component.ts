@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, OnInit, QueryList, ViewChildren } from "@angular/core";
+import { ChangeDetectionStrategy, Component, Inject, OnInit, QueryList, ViewChildren } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { provideNativeDateAdapter } from "@angular/material/core";
+import { MAT_DATE_LOCALE, provideNativeDateAdapter } from "@angular/material/core";
 import { DateRange, MatCalendar } from "@angular/material/datepicker";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatButtonModule } from "@angular/material/button";
@@ -19,15 +19,29 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 	styleUrl: "./trip-registration.component.scss",
 	providers: [provideNativeDateAdapter()]
 })
-export class TripComponent implements OnInit {
+export class TripRegistrationComponent implements OnInit {
 	@ViewChildren(TripDayComponent)
 	private tripDays!: QueryList<TripDayComponent>;
 	public business?: boolean;
 	public selectedDate?: DateRange<Date>;
-	public weekdays: string[] = ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"];
+	public weekdays: string[];
 	public emissionTypes!: string[];
 
-	public constructor(private tripService: TripService, private emissionService: EmissionService, private matSnackBar: MatSnackBar) { }
+
+
+	public constructor(private tripService: TripService, private emissionService: EmissionService, private matSnackBar: MatSnackBar, @Inject(MAT_DATE_LOCALE) locale: string) {
+		this.weekdays = this.generateWeekdays(locale);
+	}
+
+	/**
+	 * Generates a set of weekdays based on the current locale.
+	 * @param locale The locale the weekday names will be based on.
+	 * @returns An array of weekday names.
+	 * @author Robin Walthuis
+	 */
+	private generateWeekdays(locale: string): string[] {
+		return Array.from({ length: 7 }, ((_, i) => { const dayName: string = new Date(1, 0, i).toLocaleString(locale, { weekday: "long" }); return dayName[0].toUpperCase() + dayName.slice(1); }));
+	}
 
 	/**
 	 * Changes the selected date range in the date picker.
@@ -44,7 +58,7 @@ export class TripComponent implements OnInit {
 	 * @returns A boolean of whether the selected date was valid.
 	 * @author Robin Walthuis
 	 */
-	public validateSelectedDate(): boolean {
+	private validateSelectedDate(): boolean {
 		const valid: boolean = this.selectedDate !== undefined;
 
 		if (!valid) {
@@ -59,7 +73,7 @@ export class TripComponent implements OnInit {
 	 * @returns A boolean of whether the business was valid.
 	 * @author Robin Walthuis
 	 */
-	public validateBusiness(): boolean {
+	private validateBusiness(): boolean {
 		const valid: boolean = this.business !== undefined;
 
 		if (!valid) {

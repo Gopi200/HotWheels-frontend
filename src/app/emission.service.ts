@@ -11,7 +11,7 @@ export class EmissionService {
 	public constructor(
 		private requestHandlerService: RequestHandlerService,
 		private statusHandlerService: StatusHandlerService
-	) {}
+	) { }
 
 	/**
 	 * Gets emission in KGCO2 and driven distance this year.
@@ -32,11 +32,6 @@ export class EmissionService {
 	public async getEmissionTypes(): Promise<string[]> {
 		const response: HttpResponse<string[]> = await this.requestHandlerService.fetch("/employee/emission/types", "GET");
 		this.statusHandlerService.defaultStatusHandler(response.status);
-
-		if (response.status === 200) {
-			return response.body!;
-		} else {
-			throw new Error(response.statusText);
-		}
+		return response.body!;
 	}
 }

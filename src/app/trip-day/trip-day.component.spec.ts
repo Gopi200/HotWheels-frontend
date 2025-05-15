@@ -13,6 +13,8 @@ describe("TripDayComponent", () => {
 
 		fixture = TestBed.createComponent(TripDayComponent);
 		component = fixture.componentInstance;
+		component.day = "Testday";
+		component.emissionTypes = ["Test emission type 1", "Test emission type 2"];
 		fixture.detectChanges();
 	});
 

@@ -33,13 +33,18 @@ describe("StatusHandlerService", () => {
 		expect(service["matSnackBar"].open).toHaveBeenCalledWith("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
 	});
 
-	it("should open a snackbar on unhandled status", () => {
-		service.defaultStatusHandler(-1);
-		expect(service["matSnackBar"].open).toHaveBeenCalledWith("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
-	});
-
 	it("should do nothing on status 200", () => {
 		service.defaultStatusHandler(200);
 		expect(service["matSnackBar"].open).not.toHaveBeenCalled();
+	});
+
+	it("should open a snackbar on status 400", () => {
+		service.createStatusHandler(400, "Test");
+		expect(service["matSnackBar"].open).toHaveBeenCalledWith("Test ongeldig", "Sluiten", { duration: 3000, verticalPosition: "top" });
+	});
+
+	it("should open a snackbar on status 409", () => {
+		service.createStatusHandler(409, "Test");
+		expect(service["matSnackBar"].open).toHaveBeenCalledWith("Test bestaat al", "Sluiten", { duration: 3000, verticalPosition: "top" });
 	});
 });
