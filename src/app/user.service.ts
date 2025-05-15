@@ -41,6 +41,7 @@ export class UserService {
 	 */
 	public async createAccountRequest(newAccount: RequestAccountCreation): Promise<ResponseAccountData> {
 		const response: HttpResponse<ResponseAccountInterface> = await this.requestHandlerService.fetch("/admin/account-creation", "POST", { body: newAccount });
+		this.statusHandlerService.createStatusHandler(response.status, "Account");
 		return new ResponseAccountData(response.status, response.body!);
 	}
 

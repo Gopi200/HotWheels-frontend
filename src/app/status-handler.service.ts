@@ -9,7 +9,7 @@ export class StatusHandlerService {
 	public constructor(
 		private matSnackBar: MatSnackBar,
 		private authService: AuthService
-	) {}
+	) { }
 
 	/**
 	 * Handles common http statuses.
@@ -17,14 +17,30 @@ export class StatusHandlerService {
 	 * @author Robin Walthuis
 	 */
 	public defaultStatusHandler(status: number): void {
-		if (status === 200) {
+		if (status === 0) {
+			this.matSnackBar.open("Verbinding met de server kan niet worden gemaakt, kom later terug.", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		} else if (status === 200) {
 			return;
 		} else if (status === 401) {
 			this.authService.logOut();
 		} else if (status === 500) {
 			this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else {
-			this.matSnackBar.open("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
+	}
+
+	/**
+	 * Handles create requests with more specific messages.
+	 * @param status The HTTP response status
+	 * @param subject The subject of the error message.
+	 * @author Robin Walthuis
+	 */
+	public createStatusHandler(status: number, subject: string): void {
+		this.defaultStatusHandler(status);
+
+		if (status === 400) {
+			this.matSnackBar.open(`Ongeldig ${subject}`, "Sluiten", { duration: 3000, verticalPosition: "top" });
+		} else if (status === 409) {
+			this.matSnackBar.open(`${subject} bestaat al`, "Sluiten", { duration: 3000, verticalPosition: "top" });
 		}
 	}
 }

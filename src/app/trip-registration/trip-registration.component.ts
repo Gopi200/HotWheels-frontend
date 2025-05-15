@@ -9,6 +9,7 @@ import { TripService } from "../trip.service";
 import { Trip } from "../trip";
 import { MatCardModule } from "@angular/material/card";
 import { EmissionService } from "../emission.service";
+import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Component({
 	selector: "app-trip",
@@ -26,7 +27,7 @@ export class TripComponent implements OnInit {
 	public weekdays: string[] = ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"];
 	public emissionTypes!: string[];
 
-	public constructor(private tripService: TripService, private emissionService: EmissionService) { }
+	public constructor(private tripService: TripService, private emissionService: EmissionService, private matSnackBar: MatSnackBar) { }
 
 	/**
 	 * Changes the selected date range in the date picker.
@@ -35,7 +36,37 @@ export class TripComponent implements OnInit {
 	 */
 	public changeSelection(inputDate: Date): void {
 		inputDate.setDate(inputDate.getDate() - inputDate.getDay());
-		this.selectedDate = new DateRange<Date>(inputDate, new Date(inputDate.getTime() + 518400000));
+		this.selectedDate = new DateRange<Date>(inputDate, new Date(inputDate.getTime() + 86400000 * (this.weekdays.length - 1)));
+	}
+
+	/**
+	 * Validates whether the selected date is entered correctly.
+	 * @returns A boolean of whether the selected date was valid.
+	 * @author Robin Walthuis
+	 */
+	public validateSelectedDate(): boolean {
+		const valid: boolean = this.selectedDate !== undefined;
+
+		if (!valid) {
+			this.matSnackBar.open("Geen datum geselecteerd", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
+
+		return valid;
+	}
+
+	/**
+	 * Validates whether the business is entered correctly.
+	 * @returns A boolean of whether the business was valid.
+	 * @author Robin Walthuis
+	 */
+	public validateBusiness(): boolean {
+		const valid: boolean = this.business !== undefined;
+
+		if (!valid) {
+			this.matSnackBar.open("Geen zakelijkheid geselecteerd", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
+
+		return valid;
 	}
 
 	/**
@@ -44,19 +75,7 @@ export class TripComponent implements OnInit {
 	 * @author Robin Walthuis
 	 */
 	private validateInput(): boolean {
-		let valid: boolean = true;
-
-		if (!this.selectedDate) {
-			valid = false;
-			throw new Error("No date selected");
-		}
-
-		if (this.business === undefined) {
-			valid = false;
-			throw new Error("No business selected");
-		}
-
-		return valid;
+		return this.validateSelectedDate() && this.validateBusiness();
 	}
 
 	/**
@@ -74,6 +93,7 @@ export class TripComponent implements OnInit {
 			const tripDayData: { emissionType: null | string; distance: null | number } = trip.form.value as { emissionType: null | string; distance: null | number };
 
 			if ((tripDayData.distance === null) !== (tripDayData.emissionType === null)) {
+				this.matSnackBar.open("Beide waardes voor een rit moeten ingevuld zijn", "Sluiten", { duration: 3000, verticalPosition: "top" });
 				throw new Error("Both values for a date need to be filled");
 			} else if (tripDayData.distance !== null && tripDayData.emissionType !== null) {
 				trips.push({ date: startDate + offset * 86400, emissionType: tripDayData.emissionType, distance: tripDayData.distance, business: this.business! });
@@ -92,7 +112,7 @@ export class TripComponent implements OnInit {
 			const trips: Trip[] = this.getTrips();
 
 			if (trips.length === 0) {
-				throw new Error("No trips filled in");
+				this.matSnackBar.open("Geen ritten zijn ingevuld", "Sluiten", { duration: 3000, verticalPosition: "top" });
 			} else {
 				this.tripService.createTrips(trips);
 			}

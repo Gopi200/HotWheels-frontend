@@ -85,7 +85,7 @@ export class LoginComponent {
 	 * Formats the login data and submits a login request to the back-end.
 	 * @param email The email to be sent to the back-end.
 	 * @param password The password to be sent to the back-end
-	 * @returns The respnse of the back-end containing the role of the user
+	 * @returns The response of the back-end containing the role of the user
 	 * @author Finn Tigchelaar
 	 */
 	private async submitLogin(email: string, password: string): Promise<ResponseData> {

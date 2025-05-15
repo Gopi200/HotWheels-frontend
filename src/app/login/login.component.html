@@ -4,7 +4,7 @@
             <mat-label>Email</mat-label>
             <input matInput formControlName="email" required>
             @if (!checkInput(loginForm.value.email)) {
-            <mat-error>{{"Voer je email in"}}</mat-error>
+            <mat-error>Voer je email in</mat-error>
             }
         </mat-form-field>
         <mat-form-field>
@@ -15,7 +15,7 @@
                 <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
             </button>
             @if (!checkInput(loginForm.value.password)) {
-            <mat-error>{{"Voer je wachtwoord in"}}</mat-error>
+            <mat-error>Voer je wachtwoord in</mat-error>
             }
         </mat-form-field>
         <button type="submit" mat-flat-button class="fullWidth">Login</button>

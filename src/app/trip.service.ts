@@ -121,6 +121,6 @@ export class TripService {
 	 */
 	public async createTrips(tripData: Trip[]): Promise<void> {
 		const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch("/employee/trip", "POST", { body: tripData });
-		this.statusHandlerService.defaultStatusHandler(response.status);
+		this.statusHandlerService.createStatusHandler(response.status, "Rit");
 	}
 }
