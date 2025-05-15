@@ -89,8 +89,6 @@ export class TripService {
 	 * @author Robin Walthuis
 	 */
 	public async updateTrips(pageNumber: number, pageSize: number): Promise<void> {
-		console.log("Updating trips");
-
 		while ((pageNumber + 2) * pageSize > this.trips.length && this.trips.length < this.tripAmount) {
 			const status: number = await this.getTrips();
 
@@ -117,12 +115,12 @@ export class TripService {
 	}
 
 	/**
-	 * @param tripData Trip is param
-	 * @returns status code
-	 * @author Tin Nguyen
+	 * Sends a request to create new trips to the back-end.
+	 * @param tripData The trips to be created.
+	 * @author Robin Walthuis
 	 */
 	public async createTrips(tripData: Trip[]): Promise<void> {
-		const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch("/trip", "POST", { body: tripData });
+		const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch("/employee/trip", "POST", { body: tripData });
 		this.statusHandlerService.defaultStatusHandler(response.status);
 	}
 }

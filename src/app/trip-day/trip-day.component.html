@@ -10,7 +10,7 @@
         <mat-label>Soort voertuig</mat-label>
         <mat-select formControlName="emissionType">
             @for (emissionType of emissionTypes; track emissionType) {
-                <mat-option value="diesel">{{emissionType}}</mat-option>
+                <mat-option [value]="emissionType">{{emissionType}}</mat-option>
             }
         </mat-select>
     </mat-form-field>

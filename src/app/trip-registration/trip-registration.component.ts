@@ -8,6 +8,7 @@ import { TripDayComponent } from "../trip-day/trip-day.component";
 import { TripService } from "../trip.service";
 import { Trip } from "../trip";
 import { MatCardModule } from "@angular/material/card";
+import { EmissionService } from "../emission.service";
 
 @Component({
 	selector: "app-trip",
@@ -25,7 +26,7 @@ export class TripComponent implements OnInit {
 	public weekdays: string[] = ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"];
 	public emissionTypes!: string[];
 
-	public constructor(private tripService: TripService) {}
+	public constructor(private tripService: TripService, private emissionService: EmissionService) { }
 
 	/**
 	 * Changes the selected date range in the date picker.
@@ -59,14 +60,12 @@ export class TripComponent implements OnInit {
 	}
 
 	/**
-	 * Submits the trips to the back-end.
+	 * Gets trips from the trip day components.
+	 * @returns An array of trips.
 	 * @author Robin Walthuis
 	 */
-	public submitForm(): void {
+	private getTrips(): Trip[] {
 		const trips: Trip[] = [];
-
-		this.validateInput();
-
 		const startDate: number = Math.floor(this.selectedDate!.start!.getTime() / 1000);
 		let offset: number = 0;
 
@@ -81,10 +80,26 @@ export class TripComponent implements OnInit {
 			}
 		}
 
-		this.tripService.createTrips(trips);
+		return trips;
+	}
+
+	/**
+	 * Submits the trips to the back-end.
+	 * @author Robin Walthuis
+	 */
+	public submitForm(): void {
+		if (this.validateInput()) {
+			const trips: Trip[] = this.getTrips();
+
+			if (trips.length === 0) {
+				throw new Error("No trips filled in");
+			} else {
+				this.tripService.createTrips(trips);
+			}
+		}
 	}
 
 	public async ngOnInit(): Promise<void> {
-		this.emissionTypes = ["Diesel", "Elektrisch", "Benzine"];
+		this.emissionTypes = await this.emissionService.getEmissionTypes();
 	}
 }
