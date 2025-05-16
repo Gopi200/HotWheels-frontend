@@ -22,6 +22,17 @@ export class UserService {
 	) {}
 
 	/**
+	 * Sends a request to delete the given user in the database.
+	 * @param user is the data of the user that needs to be deleted
+	 * @returns a statuscode
+	 * @author Finn Tigchelaar
+	 */
+	public async deleteAccount(user: string): Promise<number> {
+		const response: HttpResponse<string> = await this.requestHandlerService.fetch("/admin/delete-account", "DELETE", { body: user });
+		return response.status;
+	}
+
+	/**
 	 * Updates the password in the database.
 	 * @param passwordData is an object with the different passwords.
 	 * @returns a statuscode.
@@ -29,7 +40,6 @@ export class UserService {
 	 */
 	public async updatePassword(passwordData: ChangePassword): Promise<number> {
 		const response: HttpResponse<ResponsePasswordInterface> = await this.requestHandlerService.fetch("/employee/password", "PATCH", { body: passwordData });
-		console.log(response.status);
 		return response.status;
 	}
 
