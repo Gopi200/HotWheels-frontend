@@ -1,0 +1,26 @@
+<section class="background">
+	<h2>CO₂-Registratieformulier</h2>
+
+	<section id="day-section">
+		@for (day of weekdays; track day) {
+		<app-trip-day [day]="day" [emissionTypes]="emissionTypes" />
+		}
+	</section>
+
+	<section id="bottom-section">
+		<mat-radio-group aria-label="Select an option" [(ngModel)]="business" required>
+			<mat-radio-button [value]="true">Zakelijk</mat-radio-button>
+			<mat-radio-button [value]="false">Woon-werk</mat-radio-button>
+		</mat-radio-group>
+
+		<mat-card id="calendar-section">
+			<mat-calendar [selected]="selectedDate" (selectedChange)="changeSelection($event)" />
+		</mat-card>
+
+		<section id="submit-button">
+			<button mat-flat-button (click)="submitForm()">
+				Verstuur
+			</button>
+		</section>
+	</section>
+</section>

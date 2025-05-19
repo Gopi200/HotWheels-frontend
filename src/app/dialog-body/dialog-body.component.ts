@@ -9,8 +9,8 @@ import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
   styleUrl: "./dialog-body.component.scss"
 })
 export class DialogBodyComponent {
-  public constructor(
-    public dialogRef: MatDialogRef<DialogBodyComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
-  ) { }
+	public constructor(
+		public dialogRef: MatDialogRef<DialogBodyComponent>,
+		@Inject(MAT_DIALOG_DATA) public data: any
+	) {}
 }
