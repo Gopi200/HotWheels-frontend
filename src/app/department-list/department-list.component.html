@@ -1,4 +1,9 @@
-<section class="departmentContainer">
+
+    <section class="button-searchbar">
+        <a [routerLink]="['/admin/accountlijst/admin/account-afdeling-aanmaken']" mat-menu-item><button mat-stroked-button class="button">Maak afdeling aan</button></a>
+    </section>
+    <section class="departmentContainer">
+
 <table mat-table [dataSource]="departmentData"> 
     
     <ng-container matColumnDef="name">

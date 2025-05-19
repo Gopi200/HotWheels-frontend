@@ -1,13 +1,17 @@
 import { Injectable } from "@angular/core";
-import { DepartmentListData, ResponseDepartmentData, UpdateDepartmentData, UpdateDepartmentList } from "./department-list";
-import { HttpClient } from "@angular/common/http";
+import { DepartmentDataResponse, DepartmentListData, ResponseDepartmentData, UpdateDepartmentData, UpdateDepartmentList } from "./department-list";
+import { HttpClient, HttpResponse } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
+import { RequestHandlerService } from "./request-handler.service";
+import { StatusHandlerService } from "./status-handler.service";
 
 @Injectable({
 	providedIn: "root"
 })
 export class DepartmentListService {
-	public constructor(private httpClient: HttpClient) {}
+	
+	public constructor(private httpClient: HttpClient, private requestHandlerService: RequestHandlerService,
+			private statusHandlerService: StatusHandlerService) {}
 
 	/**
 	 * @returns response.map "Het resultaat van response"
@@ -22,6 +26,17 @@ export class DepartmentListService {
 		return response.map((departmentData) => {
 			return new ResponseDepartmentData(departmentData.name);
 		}); //De map itereert over het resultaat van response.
+	}
+
+	/**
+	 * @param newDepartment is of the class ResponseDepartmentData
+	 * @returns a new ResponseAccount
+	 * @author Noah Benabdallah
+	 */
+	public async createDepartmentRequest(newDepartment: ResponseDepartmentData): Promise<DepartmentDataResponse>{
+		const response: HttpResponse<DepartmentListData> = await this.requestHandlerService.fetch("/admin/department-list", "POST", { body: {name: newDepartment.name } });
+		this.statusHandlerService.createStatusHandler(response.status, "Department created");
+		return new DepartmentDataResponse(response.status, response.body!);
 	}
 
 	/**
