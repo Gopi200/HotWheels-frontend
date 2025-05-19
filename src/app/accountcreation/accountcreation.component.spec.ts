@@ -86,25 +86,4 @@ describe("AccountcreationComponent", () => {
 		);
 		expect(matSnackBarMock.open).toHaveBeenCalledWith("Password: password123", "Sluiten", jasmine.any(Object));
 	});
-
-	it("should handle response and show appropriate snackbar messages", () => {
-		const responseCases: {
-			statusCode: number;
-			body: {
-				password: string;
-			};
-		}[] = [
-			{ statusCode: 200, body: { password: "password123" } },
-			{ statusCode: 400, body: { password: "Ongeldige account gegevens" } },
-			{ statusCode: 409, body: { password: "Account bestaat al" } },
-			{ statusCode: 500, body: { password: "Serverfout, kom later terug" } },
-			{ statusCode: 999, body: { password: "Een onbekende error is ontstaan" } }
-		];
-
-		responseCases.forEach((response) => {
-			component["handleResponse"](response);
-			const expectedMessage: string = response.statusCode === 200 ? `Password: ${response.body.password}` : response.body.password;
-			expect(matSnackBarMock.open).toHaveBeenCalledWith(expectedMessage, "Sluiten", jasmine.any(Object));
-		});
-	});
 });

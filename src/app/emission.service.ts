@@ -9,7 +9,7 @@ import { StatusHandlerService } from "./status-handler.service";
 })
 export class EmissionService {
 	public constructor(
-		private requestHandler: RequestHandlerService,
+		private requestHandlerService: RequestHandlerService,
 		private statusHandlerService: StatusHandlerService
 	) {}
 
@@ -19,7 +19,18 @@ export class EmissionService {
 	 * @author Robin Walthuis
 	 */
 	public async getEmission(): Promise<UserEmission | null> {
-		const response: HttpResponse<UserEmission> = await this.requestHandler.fetch(`/employee/emission/${new Date(Date.now()).getFullYear()}`, "GET");
+		const response: HttpResponse<UserEmission> = await this.requestHandlerService.fetch(`/employee/emission/${new Date(Date.now()).getFullYear()}`, "GET");
+		this.statusHandlerService.defaultStatusHandler(response.status);
+		return response.body!;
+	}
+
+	/**
+	 * Gets emission types from the back-end.
+	 * @returns An array of emission types.
+	 * @author Robin Walthuis
+	 */
+	public async getEmissionTypes(): Promise<string[]> {
+		const response: HttpResponse<string[]> = await this.requestHandlerService.fetch("/employee/emission/types", "GET");
 		this.statusHandlerService.defaultStatusHandler(response.status);
 		return response.body!;
 	}

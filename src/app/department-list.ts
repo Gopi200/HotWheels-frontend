@@ -16,16 +16,16 @@ export class ResponseDepartmentData {
 	}
 }
 
-export interface UpdateDepartmentList{
+export interface UpdateDepartmentList {
 	oldName: string;
 	newName: string;
 }
 
-export class UpdateDepartmentData{
+export class UpdateDepartmentData {
 	private oldName: string;
 	private newName: string;
 
-	public constructor(oldName:string, newName:string) {
+	public constructor(oldName: string, newName: string) {
 		this.oldName = oldName;
 		this.newName = newName;
 	}
