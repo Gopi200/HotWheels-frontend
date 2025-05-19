@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
-import { RequestHandlerService } from "./request-handler.service";
-import { Trip, TripRow } from "./trip";
 import { HttpResponse } from "@angular/common/http";
+import { Trip, TripRow } from "./trip";
+import { RequestHandlerService } from "./request-handler.service";
 import { StatusHandlerService } from "./status-handler.service";
 import { BehaviorSubject } from "rxjs";
 
@@ -89,8 +89,6 @@ export class TripService {
 	 * @author Robin Walthuis
 	 */
 	public async updateTrips(pageNumber: number, pageSize: number): Promise<void> {
-		console.log("Updating trips");
-
 		while ((pageNumber + 2) * pageSize > this.trips.length && this.trips.length < this.tripAmount) {
 			const status: number = await this.getTrips();
 
@@ -114,5 +112,15 @@ export class TripService {
 	 */
 	public getTripSubject(): BehaviorSubject<TripRow[]> {
 		return this.tripSubject;
+	}
+
+	/**
+	 * Sends a request to create new trips to the back-end.
+	 * @param tripData The trips to be created.
+	 * @author Robin Walthuis
+	 */
+	public async createTrips(tripData: Trip[]): Promise<void> {
+		const response: HttpResponse<Trip[]> = await this.requestHandlerService.fetch("/employee/trip", "POST", { body: tripData });
+		this.statusHandlerService.createStatusHandler(response.status, "Rit");
 	}
 }

@@ -78,7 +78,10 @@ export class AccountcreationComponent implements OnInit {
 
 		if (this.checkInput(email) && this.checkInput(firstname) && this.checkInput(lastname) && this.checkInput(department)) {
 			const response: ResponseAccountData = await this.submitAccountCreation(email, firstname, lastname, department);
-			this.handleResponse(response);
+
+			if (response.statusCode === 200) {
+				this.displayPassword(response.body.password);
+			}
 		}
 	}
 
@@ -116,26 +119,16 @@ export class AccountcreationComponent implements OnInit {
 	}
 
 	/**
-	 * Either opens a snackbar or shows the password of the newly created account depending on the response.
-	 * @param response The response to the create account request as received from the back-end
+	 * Shows the password of the newly created account depending on the response.
+	 * @param password the password of the newly created account
 	 * @author Finn Tigchelaar
 	 */
-	private handleResponse(response: ResponseAccountData): void {
-		if (response.statusCode === 200) {
-			this.matSnackBar.open(`Password: ${response.body.password}`, "Sluiten", {
-				duration: Infinity,
-				horizontalPosition: "center",
-				verticalPosition: "top",
-				panelClass: ["custom-snackbar"]
-			});
-		} else if (response.statusCode === 400) {
-			this.matSnackBar.open("Ongeldige account gegevens", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else if (response.statusCode === 409) {
-			this.matSnackBar.open("Account bestaat al", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else if (response.statusCode === 500) {
-			this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else {
-			this.matSnackBar.open("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		}
+	private displayPassword(password: string): void {
+		this.matSnackBar.open(`Password: ${password}`, "Sluiten", {
+			duration: Infinity,
+			horizontalPosition: "center",
+			verticalPosition: "top",
+			panelClass: ["custom-snackbar"]
+		});
 	}
 }
