@@ -2,6 +2,18 @@ export interface DepartmentListData {
 	name: string;
 }
 
+export class DepartmentDataResponse {
+	public statusCode: number;
+	public body: DepartmentListData;
+
+	public constructor(statusCode: number, body: DepartmentListData) {
+		this.statusCode = statusCode;
+		this.body = body;
+	}
+}
+
+
+
 export class ResponseDepartmentData {
 	private _name: string;
 	public get name(): string {
