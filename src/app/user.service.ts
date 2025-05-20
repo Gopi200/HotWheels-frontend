@@ -39,7 +39,9 @@ export class UserService {
 	 * @author Finn Tigchelaar
 	 */
 	public async updatePassword(passwordData: ChangePassword): Promise<number> {
-		const response: HttpResponse<ResponsePasswordInterface> = await this.requestHandlerService.fetch("/employee/password", "PATCH", { body: passwordData });
+		const response: HttpResponse<ResponsePasswordInterface> = await this.requestHandlerService.fetch("/employee/password", "PATCH", {
+			body: { oldPassword: passwordData.oldPassword, newPassword: passwordData.newPassword }
+		});
 		return response.status;
 	}
 
