@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { AccountcreationComponent } from "./accountcreation.component";
+import { AccDepCreationComponent } from "./createnewacc&dep.component";
 import { UserService } from "../user.service";
 import { DepartmentListService } from "../department-list.service";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -13,8 +13,8 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { ResponseDepartmentData } from "../department-list";
 
 describe("AccountcreationComponent", () => {
-	let component: AccountcreationComponent;
-	let fixture: ComponentFixture<AccountcreationComponent>;
+	let component: AccDepCreationComponent;
+	let fixture: ComponentFixture<AccDepCreationComponent>;
 	let userServiceMock: jasmine.SpyObj<UserService>;
 	let departmentListServiceMock: jasmine.SpyObj<DepartmentListService>;
 	let matSnackBarMock: jasmine.SpyObj<MatSnackBar>;
@@ -27,7 +27,7 @@ describe("AccountcreationComponent", () => {
 		routerMock = jasmine.createSpyObj("Router", ["navigate"]);
 
 		await TestBed.configureTestingModule({
-			imports: [AccountcreationComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, BrowserAnimationsModule],
+			imports: [AccDepCreationComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, BrowserAnimationsModule],
 			providers: [
 				{ provide: UserService, useValue: userServiceMock },
 				{ provide: DepartmentListService, useValue: departmentListServiceMock },
@@ -36,7 +36,7 @@ describe("AccountcreationComponent", () => {
 			]
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(AccountcreationComponent);
+		fixture = TestBed.createComponent(AccDepCreationComponent);
 		component = fixture.componentInstance;
 	});
 

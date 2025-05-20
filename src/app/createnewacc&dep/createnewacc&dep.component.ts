@@ -7,7 +7,7 @@ import { UserService } from "../user.service";
 import { Router } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { MatSelectModule } from "@angular/material/select";
-import { ResponseDepartmentData } from "../department-list";
+import { DepartmentDataResponse, ResponseDepartmentData } from "../department-list";
 import { DepartmentListService } from "../department-list.service";
 import { CommonModule } from "@angular/common";
 import { RequestAccountCreation, ResponseAccountData } from "../accountcreation.model";
@@ -15,10 +15,10 @@ import { RequestAccountCreation, ResponseAccountData } from "../accountcreation.
 @Component({
 	selector: "app-accountcreation",
 	imports: [MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule, MatSelectModule, CommonModule],
-	templateUrl: "./accountcreation.component.html",
-	styleUrl: "./accountcreation.component.scss"
+	templateUrl: "./createnewacc&dep.component.html",
+	styleUrl: "./createnewacc&dep.component.scss"
 })
-export class AccountcreationComponent implements OnInit {
+export class AccDepCreationComponent implements OnInit {
 	private accountCreationService: UserService = inject(UserService);
 	private departmentListService: DepartmentListService = inject(DepartmentListService);
 	protected departments: string[] = [];
@@ -48,6 +48,18 @@ export class AccountcreationComponent implements OnInit {
 		lastname: new FormControl(),
 		department: new FormControl()
 	});
+
+	private _departmentCreationForm: FormGroup<{ name: FormControl; }> = new FormGroup<{
+		name: FormControl;
+	}>({
+		name: new FormControl()
+	});
+	public get departmentCreationForm(): FormGroup<{ name: FormControl; }> {
+		return this._departmentCreationForm;
+	}
+	private set departmentCreationForm(value: FormGroup<{ name: FormControl; }>) {
+		this._departmentCreationForm = value;
+	}
 
 	/**
 	 * Gets the account creation form.
@@ -85,6 +97,18 @@ export class AccountcreationComponent implements OnInit {
 		}
 	}
 
+	public async createDepSubmitButton(): Promise<void>{
+		const name: string = this.departmentCreationForm.value.name;
+
+		if (this.checkInput(name)) {
+			const response: DepartmentDataResponse = await this.submitDepartmentCreation(name);
+
+			if (response.statusCode === 200) {
+				this.departmentCreatedPopup();
+			}
+		}
+	}
+
 	/**
 	 * Checks whether the input isn't empty.
 	 * @param value The value to be checked on
@@ -110,6 +134,16 @@ export class AccountcreationComponent implements OnInit {
 	}
 
 	/**
+	 * @param name is a string
+	 * @returns returns the service
+	 * @author Noah Benabdallah
+	 */
+	private async submitDepartmentCreation(name: string): Promise<DepartmentDataResponse>{
+		const newDepartment: ResponseDepartmentData = new ResponseDepartmentData(name);
+		return await this.departmentListService.createDepartmentRequest(newDepartment);
+	}
+
+	/**
 	 * Makes an array of departments from the array of objects.
 	 * @param departments is the array of objects.
 	 * @author Finn Tigchelaar
@@ -125,6 +159,15 @@ export class AccountcreationComponent implements OnInit {
 	 */
 	private displayPassword(password: string): void {
 		this.matSnackBar.open(`Password: ${password}`, "Sluiten", {
+			duration: Infinity,
+			horizontalPosition: "center",
+			verticalPosition: "top",
+			panelClass: ["custom-snackbar"]
+		});
+	}
+
+	private departmentCreatedPopup(): void{
+		this.matSnackBar.open(`Afdeling is aangemaakt`, "Sluiten", {
 			duration: Infinity,
 			horizontalPosition: "center",
 			verticalPosition: "top",

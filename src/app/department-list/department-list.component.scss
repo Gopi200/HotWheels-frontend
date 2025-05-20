@@ -5,11 +5,22 @@ th{
 .departmentContainer {
     height: 50vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .formfield{
     margin-top: 15px;
     width: 200px;
+}
+
+.button-searchbar {
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.button {
+    margin-right: 5%;
+    color: white;
 }

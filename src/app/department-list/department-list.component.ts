@@ -8,10 +8,11 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { DialogBodyComponent } from "../dialog-body/dialog-body.component";
 import { FormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
 
 @Component({
 	selector: "app-department-list",
-	imports: [MatTableModule, MatInputModule, MatFormFieldModule, MatButtonModule, FormsModule],
+	imports: [MatTableModule, MatInputModule, MatFormFieldModule, MatButtonModule, FormsModule, RouterModule],
 	templateUrl: "./department-list.component.html",
 	styleUrl: "./department-list.component.scss"
 })

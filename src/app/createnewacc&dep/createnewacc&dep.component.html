@@ -1,4 +1,5 @@
 <section class="accountCreationContainer">
+    <section class="accForm">
     <form [formGroup]="accountCreationForm" (submit)="handleSubmitButton()">
         <mat-form-field>
             <mat-label>Email</mat-label>
@@ -34,4 +35,18 @@
         </mat-form-field>
         <button type="submit" mat-flat-button class="fullWidth">Maak account</button>
     </form>
+</section>
+
+<section class="depForm">
+    <form [formGroup]="departmentCreationForm" (submit)="createDepSubmitButton()">
+        <mat-form-field>
+            <mat-label>Afdeling naam</mat-label>
+            <input matInput formControlName="name" required>
+            @if (!checkInput(departmentCreationForm.value.name)) {
+            <mat-error>{{"Voer de afdeling in"}}</mat-error>
+            }
+        </mat-form-field>
+        <button type="submit" mat-flat-button class="fullWidth">Maak afdeling</button>
+    </form>
+</section>
 </section>
