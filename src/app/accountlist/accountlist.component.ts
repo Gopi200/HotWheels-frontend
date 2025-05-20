@@ -11,6 +11,8 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatDividerModule } from "@angular/material/divider";
 import { Router, RouterModule } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { DeleteDialogBodyComponent } from "../dialog-body copy/deletedialog-body.component";
 
 @Component({
 	selector: "app-account-list",
@@ -19,7 +21,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 	styleUrl: "./accountlist.component.scss"
 })
 export class AccountListComponent implements OnInit, AfterViewInit {
-	protected displayedColumns: string[] = ["firstname", "lastname", "email", "department", "role", "emission"];
+	protected displayedColumns: string[] = ["firstname", "lastname", "email", "department", "role", "emission", "delete"];
 	protected dataSource!: AccountListDataSource;
 	protected defaultPageSize: number = 10;
 	protected accountAmount!: number;
@@ -30,7 +32,8 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	public constructor(
 		private userService: UserService,
 		private router: Router,
-		private matSnackBar: MatSnackBar
+		private matSnackBar: MatSnackBar,
+		private dialog: MatDialog
 	) {}
 
 	/**
@@ -51,5 +54,41 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 		this.paginator.page.subscribe(() => {
 			this.dataSource.loadAccounts(this.paginator.pageIndex, this.paginator.pageSize);
 		});
+	}
+
+	/**
+	 * Opens the dialog.
+	 * @param user is the data of the user that needs to be deleted
+	 * @author Finn Tigchelaar
+	 */
+	public openDialog(user: string): void {
+		const dialogRef: MatDialogRef<DeleteDialogBodyComponent> = this.dialog.open(DeleteDialogBodyComponent, {
+			width: "400px",
+			data: user
+		});
+
+		dialogRef.afterClosed().subscribe((result) => {
+			if (result === "bevestigd") {
+				this.handleAccountDeletion(user);
+			}
+		});
+	}
+
+	/**
+	 * Handles the response of the backend.
+	 * @param user is the data of the user that needs to be deleted
+	 * @author Finn Tigchelaar
+	 */
+	private async handleAccountDeletion(user: string): Promise<void> {
+		const response: number = await this.userService.deleteAccount(user);
+
+		if (response === 200) {
+			location.reload();
+			this.matSnackBar.open("Account succesvol verwijdert", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		} else if (response === 500) {
+			this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		} else {
+			this.matSnackBar.open("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
 	}
 }
