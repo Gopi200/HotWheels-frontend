@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Inject, OnInit, QueryList, ViewChildren } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { MAT_DATE_LOCALE, provideNativeDateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { DateRange, MatCalendar } from "@angular/material/datepicker";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatButtonModule } from "@angular/material/button";
@@ -10,14 +10,15 @@ import { Trip } from "../trip";
 import { MatCardModule } from "@angular/material/card";
 import { EmissionService } from "../emission.service";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { CustomDateAdapter } from "../custom-date-adapter";
 
 @Component({
 	selector: "app-trip",
-	imports: [FormsModule, MatRadioModule, MatButtonModule, TripDayComponent, MatCardModule, MatCalendar],
+	imports: [FormsModule, MatRadioModule, MatButtonModule, TripDayComponent, MatCardModule, MatCalendar, MatNativeDateModule],
 	changeDetection: ChangeDetectionStrategy.Default,
 	templateUrl: "./trip-registration.component.html",
 	styleUrl: "./trip-registration.component.scss",
-	providers: [provideNativeDateAdapter()]
+	providers: [{ provide: DateAdapter, useClass: CustomDateAdapter }]
 })
 export class TripRegistrationComponent implements OnInit {
 	@ViewChildren(TripDayComponent)
@@ -55,7 +56,7 @@ export class TripRegistrationComponent implements OnInit {
 	 * @author Robin Walthuis
 	 */
 	public changeSelection(inputDate: Date): void {
-		inputDate.setDate(inputDate.getDate() - inputDate.getDay());
+		inputDate.setDate(inputDate.getDate() - inputDate.getDay() + 1);
 		this.selectedDate = new DateRange<Date>(inputDate, new Date(inputDate.getTime() + 86400000 * (this.weekdays.length - 1)));
 	}
 
@@ -105,7 +106,7 @@ export class TripRegistrationComponent implements OnInit {
 	 */
 	private getTrips(): Trip[] {
 		const trips: Trip[] = [];
-		const startDate: number = Math.floor(this.selectedDate!.start!.getTime() / 1000);
+		const startDate: number = Math.floor(this.selectedDate!.start!.getTime() / 1000) - 86400;
 		let offset: number = 0;
 
 		for (const trip of this.tripDays) {
