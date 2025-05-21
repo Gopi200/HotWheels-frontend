@@ -106,7 +106,7 @@ export class TripRegistrationComponent implements OnInit {
 	 */
 	private getTrips(): Trip[] {
 		const trips: Trip[] = [];
-		const startDate: number = Math.floor(this.selectedDate!.start!.getTime() / 1000);
+		const startDate: number = Math.floor(this.selectedDate!.start!.getTime() / 1000) - 86400;
 		let offset: number = 0;
 
 		for (const trip of this.tripDays) {
