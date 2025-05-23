@@ -8,7 +8,7 @@ import { AccountListComponent } from "./accountlist/accountlist.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { YearreportComponent } from "./yearreport/yearreport.component";
 import { ChangingPasswordComponent } from "./changing-password/changing-password.component";
-import { AccDepCreationComponent } from "./createnewacc&dep/createnewacc&dep.component";
+import { AccDepCreationComponent } from "./acc-dep-creation/acc-dep-creation.component";
 import { TripRegistrationComponent } from "./trip-registration/trip-registration.component";
 import { TripHistoryComponent } from "./trip-history/trip-history.component";
 
