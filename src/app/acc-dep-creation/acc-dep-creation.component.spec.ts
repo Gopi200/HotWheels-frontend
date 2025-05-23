@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { AccDepCreationComponent } from "./createnewacc&dep.component";
+import { AccDepCreationComponent } from "./acc-dep-creation.component";
 import { UserService } from "../user.service";
 import { DepartmentListService } from "../department-list.service";
 import { MatSnackBar } from "@angular/material/snack-bar";
