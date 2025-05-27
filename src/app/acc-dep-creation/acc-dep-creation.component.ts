@@ -15,8 +15,8 @@ import { RequestAccountCreation, ResponseAccountData } from "../accountcreation.
 @Component({
 	selector: "app-accountcreation",
 	imports: [MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule, MatSelectModule, CommonModule],
-	templateUrl: "./createnewacc&dep.component.html",
-	styleUrl: "./createnewacc&dep.component.scss"
+	templateUrl: "./acc-dep-creation.component.html",
+	styleUrl: "./acc-dep-creation.component.scss"
 })
 export class AccDepCreationComponent implements OnInit {
 	private accountCreationService: UserService = inject(UserService);
@@ -105,6 +105,7 @@ export class AccDepCreationComponent implements OnInit {
 
 			if (response.statusCode === 200) {
 				this.departmentCreatedPopup();
+				this.router.navigate(["/admin/afdelingen"]);
 			}
 		}
 	}
