@@ -1,5 +1,6 @@
 <section class="button-searchbar">
-    <a [routerLink]="['/admin/accountlijst/admin/account-afdeling-aanmaken']" mat-menu-item><button mat-stroked-button class="button">Maak account aan</button></a>
+    <a [routerLink]="['/admin/accountlijst/admin/account-afdeling-aanmaken']" mat-menu-item><button mat-stroked-button
+            class="button">Maak account aan</button></a>
     <mat-form-field class="searchbar">
         <input matInput placeholder="Zoeken">
     </mat-form-field>
@@ -23,12 +24,24 @@
 
     <ng-container matColumnDef="department">
         <th mat-header-cell *matHeaderCellDef>Afdeling</th>
-        <td mat-cell *matCellDef="let user"> {{user.department}}</td>
+        <td mat-cell *matCellDef="let user">
+            <mat-form-field appearance="fill">
+                <mat-select [(ngModel)]="user.department">
+                    <mat-option *ngFor="let dept of departments" [value]="dept">{{ dept }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </td>
     </ng-container>
 
     <ng-container matColumnDef="role">
         <th mat-header-cell *matHeaderCellDef>Rol</th>
-        <td mat-cell *matCellDef="let user"> {{user.role}}</td>
+        <td mat-cell *matCellDef="let user">
+            <mat-form-field appearance="fill">
+                <mat-select [(ngModel)]="user.role">
+                    <mat-option *ngFor="let role of roles" [value]="role">{{ role }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </td>
     </ng-container>
 
     <ng-container matColumnDef="emission">
@@ -36,9 +49,14 @@
         <td mat-cell *matCellDef="let user"> {{user.emission}}</td>
     </ng-container>
 
+    <ng-container matColumnDef="change">
+        <th mat-header-cell *matHeaderCellDef>Pas aan</th>
+        <td mat-cell *matCellDef="let user"> <button mat-button (click)="openChangeDialog(user)">Pas aan</button></td>
+    </ng-container>
+
     <ng-container matColumnDef="delete">
         <th mat-header-cell *matHeaderCellDef>Verwijderen</th>
-        <td mat-cell *matCellDef="let user"> <button mat-button (click)="openDialog(user)">Verwijder</button></td>
+        <td mat-cell *matCellDef="let user"> <button mat-button (click)="openDeleteDialog(user)">Verwijder</button></td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

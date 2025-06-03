@@ -13,7 +13,7 @@
     "test": "ng test",
     "lint": "npx eslint --fix\nnpx prettier --write src/\"**/*\".ts;"
   },
-  "type":"module",
+  "type": "module",
   "private": true,
   "dependencies": {
     "@angular/animations": "^19.1.0",
