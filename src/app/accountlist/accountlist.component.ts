@@ -126,7 +126,7 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 		const departments: ResponseDepartmentData[] = await this.departmentService.departmentListFetchrequest();
 		this.departments = departments.map((d: ResponseDepartmentData) => d.name);
 		const roles: Role[] = await this.userService.getAllRoles();
-		this.roles = roles.map((r: Role) => r._name);
+		this.roles = roles.map((r: Role) => r.name);
 	}
 
 	/**
