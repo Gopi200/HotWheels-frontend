@@ -6,6 +6,7 @@ import { BehaviorSubject } from "rxjs";
 import { ChangePassword, ResponsePasswordInterface } from "./changepassword.model";
 import { RequestAccountCreation, ResponseAccountData, ResponseAccountInterface } from "./accountcreation.model";
 import { StatusHandlerService } from "./status-handler.service";
+import { Role } from "./role";
 
 @Injectable({
 	providedIn: "root"
@@ -20,6 +21,27 @@ export class UserService {
 		private requestHandlerService: RequestHandlerService,
 		private statusHandlerService: StatusHandlerService
 	) {}
+
+	/**
+	 * Sends a request to update the user.
+	 * @returns a array of
+	 * @author Finn Tigchelaar
+	 */
+	public async getAllRoles(): Promise<Role[]> {
+		const response: HttpResponse<Role[]> = await this.requestHandlerService.fetch("/admin/get-roles", "GET");
+		return response.body!;
+	}
+
+	/**
+	 * Sends a request to update the user.
+	 * @param user is the data of the user that needs to be updated
+	 * @returns a statuscode
+	 * @author Finn Tigchelaar
+	 */
+	public async updateAccount(user: string): Promise<number> {
+		const response: HttpResponse<string> = await this.requestHandlerService.fetch("/admin/update-user", "PATCH", { body: user });
+		return response.status;
+	}
 
 	/**
 	 * Sends a request to delete the given user in the database.
@@ -68,7 +90,6 @@ export class UserService {
 		while ((pageNumber + 2) * pageSize > this.accounts.length && this.accounts.length < this.accountAmount) {
 			const setNumber: number = Math.floor(this.accounts.length / this.accountSetLength);
 			const response: HttpResponse<AccountListInterface[]> = await this.requestHandlerService.fetch(`/admin/accountlist/${setNumber}`, "GET");
-
 			this.statusHandlerService.defaultStatusHandler(response.status);
 
 			if (response.status === 200) {
