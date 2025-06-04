@@ -9,6 +9,7 @@ import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { DialogBodyComponent } from "../dialog-body/dialog-body.component";
 import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
+import { DeleteDepartmentDialogBodyComponent } from "../dialog-body-delete-department/deletedialog-body-delete-department.component";
 
 @Component({
 	selector: "app-department-list",
@@ -40,7 +41,7 @@ export class DepartmentListComponent implements OnInit {
 	 * @param department is of type ResponseDepartmentData
 	 * @author Noah Benabdallah
 	 */
-	public openDialog(department: ResponseDepartmentData): void {
+	public openChangeDialog(department: ResponseDepartmentData): void {
 		const oldName: string = department.name;
 		const newName: string = this.newNames[oldName]?.trim();
 
@@ -62,6 +63,34 @@ export class DepartmentListComponent implements OnInit {
 					.then(() => {
 						department.name = newName;
 					})
+					.catch((err: number) => {
+						console.error("update mislukt", err);
+					});
+			}
+		});
+	}
+
+	/**
+	 * @param department is of type ResponseDepartmentData
+	 * @author Noah Benabdallah
+	 */
+	public openDeleteDialog(department: ResponseDepartmentData): void {
+		const name: string = department.name;
+
+		if (!name) {
+			console.warn("geen afdeling verwijderd");
+			return;
+		}
+
+		const dialogRef: MatDialogRef<DeleteDepartmentDialogBodyComponent> = this.dialog.open(DeleteDepartmentDialogBodyComponent, {
+			width: "400px",
+			data: department
+		});
+
+		dialogRef.afterClosed().subscribe((result) => {
+			if (result === "bevestigd") {
+				this.departmentListService
+					.deleteDepartment(name)
 					.catch((err: number) => {
 						console.error("update mislukt", err);
 					});
