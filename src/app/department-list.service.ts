@@ -55,4 +55,20 @@ export class DepartmentListService {
 		);
 		return new UpdateDepartmentData(response.oldName, response.newName);
 	}
+
+	/**
+	 * This sends delete request to the backend.
+	 * @param deleteName is the name of de deleted department in string
+	 * @returns a new DepartmentDataResponse object.
+	 * @author Noah Benabdallah
+	 */
+	public async deleteDepartment(deleteName: string): Promise<DepartmentDataResponse>{
+		const response: HttpResponse<DepartmentListData> = await this.requestHandlerService.fetch("/admin/department-list", "DELETE", {
+			body: {
+				name: deleteName
+			}
+		});
+		this.statusHandlerService.deleteStatusHandler(response.status, "Deze afdeling");
+		return new DepartmentDataResponse(response.status, response.body!);
+	}
 }

@@ -1,0 +1,8 @@
+<h1 mat-dialog-title>Verwijder afdeling</h1>
+<div mat-dialog-content>
+    <p>Weet je zeker dat je deze afdeling wilt verwijderen?</p>
+</div>
+<div mat-dialog-actions>
+    <button mat-button (click)="dialogRef.close()">Annuleren</button>
+    <button mat-button color="primary" (click)="dialogRef.close('bevestigd')">Verwijderen</button>
+</div>
