@@ -68,7 +68,7 @@ export class DepartmentListService {
 				name: deleteName
 			}
 		});
-		this.statusHandlerService.createStatusHandler(response.status, "Department deleted");
+		this.statusHandlerService.deleteStatusHandler(response.status, "Deze afdeling");
 		return new DepartmentDataResponse(response.status, response.body!);
 	}
 }
