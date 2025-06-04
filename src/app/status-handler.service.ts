@@ -43,4 +43,22 @@ export class StatusHandlerService {
 			this.matSnackBar.open(`${subject} bestaat al`, "Sluiten", { duration: 3000, verticalPosition: "top" });
 		}
 	}
+
+	/**
+	 * Handles delete requests with more specific messages.
+	 * @param status The HTTP response status
+	 * @param subject The subject of the error message.
+	 * @author Noah Benabdallah
+	 */
+	public deleteStatusHandler(status: number, subject: string): void {
+		this.defaultStatusHandler(status);
+
+		if (status === 200) {
+			location.reload();
+		} else if (status === 400) {
+			this.matSnackBar.open(`${subject} is ongeldig`, "Sluiten", { duration: 3000, verticalPosition: "top" });
+		} else if (status === 409) {
+			this.matSnackBar.open(`${subject} heeft gebruikers `, "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
+	}
 }
