@@ -63,7 +63,7 @@ export class DepartmentListComponent implements OnInit {
 						department.name = newName;
 					})
 					.catch((err: number) => {
-						console.error("update mislukt", err);
+						console.error("delete mislukt", err);
 					});
 			}
 		});
