@@ -94,15 +94,40 @@ describe("TripService", () => {
 	it("Should give different data depending on the page", () => {
 		service["tripAmount"] = 5;
 		service["trips"] = dummyTrips;
-		service.updateTrips(0, 2);
+		service.refreshTrips(0, 2);
 		const trips1: TripRow[] = service.getTripSubject().getValue();
 
 		expect(trips1.length).toBe(2);
 
-		service.updateTrips(1, 2);
+		service.refreshTrips(1, 2);
 		const trips2: TripRow[] = service.getTripSubject().getValue();
 
 		expect(trips2.length).toBe(2);
 		expect(trips2).not.toEqual(trips1);
 	});
+
+	it("Should update a trip", fakeAsync(() => {
+		service["tripAmount"] = 5;
+		service["trips"] = [...dummyTrips];
+
+		service.updateTrip(0, 0, 10, 20);
+		tick();
+		const req: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trip");
+		req.flush({});
+
+		expect(service["trips"][0].distance).toBe(20);
+	}));
+
+	it("Should delete a trip", fakeAsync(() => {
+		service["tripAmount"] = 5;
+		service["trips"] = [...dummyTrips];
+
+		service.deleteTrip(0, 0, 10);
+		tick();
+		const req: TestRequest = httpTestingController.expectOne("http://localhost:3002/employee/trip");
+		req.flush({});
+		tick();
+
+		expect(service["trips"].length).toBe(4);
+	}));
 });

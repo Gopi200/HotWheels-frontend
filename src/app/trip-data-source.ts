@@ -31,6 +31,6 @@ export class TripDataSource implements DataSource<TripRow> {
 	 * @author Robin Walthuis
 	 */
 	public async loadTrips(pageNumber: number, pageSize: number): Promise<void> {
-		await this.tripService.updateTrips(pageNumber, pageSize);
+		await this.tripService.refreshTrips(pageNumber, pageSize);
 	}
 }

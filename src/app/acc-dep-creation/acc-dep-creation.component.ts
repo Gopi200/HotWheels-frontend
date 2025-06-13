@@ -49,15 +49,15 @@ export class AccDepCreationComponent implements OnInit {
 		department: new FormControl()
 	});
 
-	private _departmentCreationForm: FormGroup<{ name: FormControl; }> = new FormGroup<{
+	private _departmentCreationForm: FormGroup<{ name: FormControl }> = new FormGroup<{
 		name: FormControl;
 	}>({
 		name: new FormControl()
 	});
-	public get departmentCreationForm(): FormGroup<{ name: FormControl; }> {
+	public get departmentCreationForm(): FormGroup<{ name: FormControl }> {
 		return this._departmentCreationForm;
 	}
-	private set departmentCreationForm(value: FormGroup<{ name: FormControl; }>) {
+	private set departmentCreationForm(value: FormGroup<{ name: FormControl }>) {
 		this._departmentCreationForm = value;
 	}
 
@@ -97,7 +97,7 @@ export class AccDepCreationComponent implements OnInit {
 		}
 	}
 
-	public async createDepSubmitButton(): Promise<void>{
+	public async createDepSubmitButton(): Promise<void> {
 		const name: string = this.departmentCreationForm.value.name;
 
 		if (this.checkInput(name)) {
@@ -139,7 +139,7 @@ export class AccDepCreationComponent implements OnInit {
 	 * @returns returns the service
 	 * @author Noah Benabdallah
 	 */
-	private async submitDepartmentCreation(name: string): Promise<DepartmentDataResponse>{
+	private async submitDepartmentCreation(name: string): Promise<DepartmentDataResponse> {
 		const newDepartment: ResponseDepartmentData = new ResponseDepartmentData(name);
 		return await this.departmentListService.createDepartmentRequest(newDepartment);
 	}
@@ -167,7 +167,7 @@ export class AccDepCreationComponent implements OnInit {
 		});
 	}
 
-	private departmentCreatedPopup(): void{
+	private departmentCreatedPopup(): void {
 		this.matSnackBar.open(`Afdeling is aangemaakt`, "Sluiten", {
 			duration: Infinity,
 			horizontalPosition: "center",

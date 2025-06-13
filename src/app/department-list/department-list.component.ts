@@ -5,11 +5,9 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { DepartmentListService } from "../department-list.service";
 import { ResponseDepartmentData } from "../department-list";
 import { MatButtonModule } from "@angular/material/button";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
-import { DialogBodyComponent } from "../dialog-body/dialog-body.component";
 import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
-import { DeleteDepartmentDialogBodyComponent } from "../dialog-body-delete-department/deletedialog-body-delete-department.component";
+import { DialogService } from "../dialog.service";
 
 @Component({
 	selector: "app-department-list",
@@ -25,7 +23,7 @@ export class DepartmentListComponent implements OnInit {
 
 	public constructor(
 		private departmentListService: DepartmentListService,
-		private dialog: MatDialog
+		private dialogService: DialogService
 	) {
 		//private property so that you can access it inside the class but not outside the class in new instance.
 	}
@@ -50,23 +48,9 @@ export class DepartmentListComponent implements OnInit {
 			return;
 		}
 
-		const dialogRef: MatDialogRef<DialogBodyComponent> = this.dialog.open(DialogBodyComponent, {
-			width: "400px",
-			data: department
-		});
-
-		dialogRef.afterClosed().subscribe((result) => {
-			if (result === "bevestigd") {
-				// eventueel: herladen of data aanpassen
-				this.departmentListService
-					.updateDepartments(oldName, newName)
-					.then(() => {
-						department.name = newName;
-					})
-					.catch((err: number) => {
-						console.error("delete mislukt", err);
-					});
-			}
+		this.dialogService.openConfirmationDialog("Bewerk afdeling", async () => {
+			await this.departmentListService.updateDepartments(oldName, newName);
+			department.name = newName;
 		});
 	}
 
@@ -82,19 +66,8 @@ export class DepartmentListComponent implements OnInit {
 			return;
 		}
 
-		const dialogRef: MatDialogRef<DeleteDepartmentDialogBodyComponent> = this.dialog.open(DeleteDepartmentDialogBodyComponent, {
-			width: "400px",
-			data: department
-		});
-
-		dialogRef.afterClosed().subscribe((result) => {
-			if (result === "bevestigd") {
-				this.departmentListService
-					.deleteDepartment(name)
-					.catch((err: number) => {
-						console.error("update mislukt", err);
-					});
-			}
+		this.dialogService.openConfirmationDialog("Verwijder afdeling", () => {
+			this.departmentListService.deleteDepartment(name);
 		});
 	}
 }

@@ -12,8 +12,6 @@ export class DepartmentDataResponse {
 	}
 }
 
-
-
 export class ResponseDepartmentData {
 	private _name: string;
 	public get name(): string {

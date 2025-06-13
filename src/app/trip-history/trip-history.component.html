@@ -9,7 +9,13 @@
 
         <ng-container matColumnDef="distance">
             <th mat-header-cell *matHeaderCellDef>Afstand (<i>km</i>)</th>
-            <td mat-cell *matCellDef="let trip"> {{trip.distance}}</td>
+            <td mat-cell *matCellDef="let trip; let i = index">
+                <mat-form-field>
+                    <mat-label>{{trip.distance}}</mat-label>
+                    <input matInput type="number" placeholder="Nieuwe naam..."
+                    [(ngModel)]="newDistance[i]">
+                 </mat-form-field>
+                </td>
         </ng-container>
 
         <ng-container matColumnDef="business">
@@ -20,6 +26,20 @@
         <ng-container matColumnDef="emissionType">
             <th mat-header-cell *matHeaderCellDef>Type uitstoot</th>
             <td mat-cell *matCellDef="let trip"> {{trip.emissionType}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="update">
+            <th mat-header-cell *matHeaderCellDef>Aanpassen</th>
+            <td mat-cell *matCellDef="let i = index">
+                <button mat-button (click)="updateTrip(i)">Pas aan</button>
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="delete">
+            <th mat-header-cell *matHeaderCellDef>Verwijderen</th>
+            <td mat-cell *matCellDef="let i = index">
+                <button mat-button (click)="deleteTrip(i)">Verwijder</button>
+            </td>
         </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
