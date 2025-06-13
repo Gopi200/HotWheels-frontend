@@ -1,9 +1,8 @@
-    <h1 mat-dialog-title>Bewerk afdeling</h1>
-    <div mat-dialog-content>
-      <p>Naam wijzigen van "{{ data.name }}"</p>
-      <!-- Voeg eventueel een form toe -->
-    </div>
-    <div mat-dialog-actions>
-      <button mat-button (click)="dialogRef.close()">Annuleren</button>
-      <button mat-button color="primary" (click)="dialogRef.close('bevestigd')">Aanpassen</button>
-    </div>
+<h1 mat-dialog-title>{{title}}</h1>
+<section mat-dialog-content>
+  <p>Weet je het zeker?</p>
+</section>
+<section mat-dialog-actions>
+  <button mat-button (click)="dialogRef.close(false)">Annuleren</button>
+  <button mat-button (click)="dialogRef.close(true)">Bevestigen</button>
+</section>

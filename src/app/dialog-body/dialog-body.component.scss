@@ -1,12 +1,5 @@
-button{
-    margin-left: 20%; 
-}
+@use '@angular/material' as mat;
 
-h1 {
-    margin-left: 20%;
-}
-
-p {
-    margin-left: 20%;
-    margin-bottom: 30px;
+:host {
+    @include mat.dialog-overrides((actions-alignment: space-between))
 }

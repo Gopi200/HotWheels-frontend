@@ -1,3 +1,5 @@
+import { TripIdentifier } from "./trip-identifier";
+
 export interface TripRow {
 	distance: number;
 	business: string;
@@ -5,9 +7,7 @@ export interface TripRow {
 	emissionType: string;
 }
 
-export interface Trip {
+export interface Trip extends TripIdentifier {
 	distance: number;
-	business: boolean;
-	date: number;
 	emissionType: string;
 }

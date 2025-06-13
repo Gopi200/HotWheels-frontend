@@ -11,14 +11,12 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatDividerModule } from "@angular/material/divider";
 import { Router, RouterModule } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
-import { DeleteDialogBodyComponent } from "../delete-dialog-body/deletedialog-body.component";
-import { UpdateDialogBodyComponent } from "../update-dialog-body/updatedialog-body.component";
 import { MatSelectModule } from "@angular/material/select";
 import { DepartmentListService } from "../department-list.service";
 import { ResponseDepartmentData } from "../department-list";
 import { Role } from "../role";
 import { NgFor } from "@angular/common";
+import { DialogService } from "../dialog.service";
 
 @Component({
 	selector: "app-account-list",
@@ -42,7 +40,7 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 		private departmentService: DepartmentListService,
 		private router: Router,
 		private matSnackBar: MatSnackBar,
-		private dialog: MatDialog
+		private dialogService: DialogService
 	) {}
 
 	/**
@@ -72,15 +70,8 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	 * @author Finn Tigchelaar
 	 */
 	public openDeleteDialog(user: string): void {
-		const dialogRef: MatDialogRef<DeleteDialogBodyComponent> = this.dialog.open(DeleteDialogBodyComponent, {
-			width: "400px",
-			data: user
-		});
-
-		dialogRef.afterClosed().subscribe((result) => {
-			if (result === "bevestigd") {
-				this.handleAccountDeletion(user);
-			}
+		this.dialogService.openConfirmationDialog("Verwijder gebruiker", () => {
+			this.handleAccountDeletion(user);
 		});
 	}
 
@@ -91,7 +82,11 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	 */
 	private async handleAccountDeletion(user: string): Promise<void> {
 		const response: number = await this.userService.deleteAccount(user);
-		this.handleResponse(response, "verwijdert");
+
+		if (response === 200) {
+			location.reload();
+			this.matSnackBar.open(`Account succesvol verwijderd`, "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
 	}
 
 	/**
@@ -100,15 +95,8 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	 * @author Finn Tigchelaar
 	 */
 	public openChangeDialog(user: string): void {
-		const dialogRef: MatDialogRef<DeleteDialogBodyComponent> = this.dialog.open(UpdateDialogBodyComponent, {
-			width: "400px",
-			data: user
-		});
-
-		dialogRef.afterClosed().subscribe((result) => {
-			if (result === "bevestigd") {
-				this.handleAccountChange(user);
-			}
+		this.dialogService.openConfirmationDialog("Bewerk gebruiker", () => {
+			this.handleAccountChange(user);
 		});
 	}
 
@@ -119,7 +107,10 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 	 */
 	private async handleAccountChange(user: string): Promise<void> {
 		const response: number = await this.userService.updateAccount(user);
-		this.handleResponse(response, "geupdate");
+
+		if (response === 200) {
+			this.matSnackBar.open(`Account succesvol aangepast`, "Sluiten", { duration: 3000, verticalPosition: "top" });
+		}
 	}
 
 	private async handleRolesAndDepartments(): Promise<void> {
@@ -127,25 +118,5 @@ export class AccountListComponent implements OnInit, AfterViewInit {
 		this.departments = departments.map((d: ResponseDepartmentData) => d.name);
 		const roles: Role[] = await this.userService.getAllRoles();
 		this.roles = roles.map((r: Role) => r.name);
-	}
-
-	/**
-	 * Handles the response that comes from the backend.
-	 * @param response is the status die uit de backend komt.
-	 * @param text is de text dat gebruikt moet worden in de matsnackbar.
-	 * @author Finn Tigchelaar
-	 */
-	private handleResponse(response: number, text: string): void {
-		if (response === 200) {
-			if (text === "verwijdert") {
-				location.reload();
-			}
-
-			this.matSnackBar.open(`Account succesvol ${text}`, "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else if (response === 500) {
-			this.matSnackBar.open("Serverfout, kom later terug", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		} else {
-			this.matSnackBar.open("Een onbekende error is ontstaan", "Sluiten", { duration: 3000, verticalPosition: "top" });
-		}
 	}
 }

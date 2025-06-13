@@ -58,7 +58,7 @@ export class StatusHandlerService {
 		} else if (status === 400) {
 			this.matSnackBar.open(`${subject} is ongeldig`, "Sluiten", { duration: 3000, verticalPosition: "top" });
 		} else if (status === 409) {
-			this.matSnackBar.open(`${subject} heeft gebruikers `, "Sluiten", { duration: 3000, verticalPosition: "top" });
+			this.matSnackBar.open(`${subject} kon niet verwijderd worden `, "Sluiten", { duration: 3000, verticalPosition: "top" });
 		}
 	}
 }

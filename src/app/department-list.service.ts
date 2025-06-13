@@ -9,21 +9,21 @@ import { StatusHandlerService } from "./status-handler.service";
 	providedIn: "root"
 })
 export class DepartmentListService {
-	
-	public constructor(private httpClient: HttpClient, private requestHandlerService: RequestHandlerService,
-			private statusHandlerService: StatusHandlerService) {}
+	public constructor(
+		private httpClient: HttpClient,
+		private requestHandlerService: RequestHandlerService,
+		private statusHandlerService: StatusHandlerService
+	) {}
 
 	/**
 	 * @returns response.map "Het resultaat van response"
 	 * @author Noah Benabdallah
 	 */
 	public async departmentListFetchrequest(): Promise<ResponseDepartmentData[]> {
-		const response: DepartmentListData[] = await firstValueFrom(
-			this.httpClient.get<DepartmentListData[]>(`http://localhost:3002/admin/department-list`, {
-				withCredentials: true
-			})
-		);
-		return response.map((departmentData) => {
+		const response: HttpResponse<DepartmentListData[]> = await this.requestHandlerService.fetch("/admin/department-list", "GET");
+		this.statusHandlerService.defaultStatusHandler(response.status);
+
+		return response.body!.map((departmentData) => {
 			return new ResponseDepartmentData(departmentData.name);
 		}); //De map itereert over het resultaat van response.
 	}
@@ -33,8 +33,8 @@ export class DepartmentListService {
 	 * @returns a new ResponseAccount
 	 * @author Noah Benabdallah
 	 */
-	public async createDepartmentRequest(newDepartment: ResponseDepartmentData): Promise<DepartmentDataResponse>{
-		const response: HttpResponse<DepartmentListData> = await this.requestHandlerService.fetch("/admin/department-list", "POST", { body: {name: newDepartment.name } });
+	public async createDepartmentRequest(newDepartment: ResponseDepartmentData): Promise<DepartmentDataResponse> {
+		const response: HttpResponse<DepartmentListData> = await this.requestHandlerService.fetch("/admin/department-list", "POST", { body: { name: newDepartment.name } });
 		this.statusHandlerService.createStatusHandler(response.status, "Department created");
 		return new DepartmentDataResponse(response.status, response.body!);
 	}
@@ -62,7 +62,7 @@ export class DepartmentListService {
 	 * @returns a new DepartmentDataResponse object.
 	 * @author Noah Benabdallah
 	 */
-	public async deleteDepartment(deleteName: string): Promise<DepartmentDataResponse>{
+	public async deleteDepartment(deleteName: string): Promise<DepartmentDataResponse> {
 		const response: HttpResponse<DepartmentListData> = await this.requestHandlerService.fetch("/admin/department-list", "DELETE", {
 			body: {
 				name: deleteName

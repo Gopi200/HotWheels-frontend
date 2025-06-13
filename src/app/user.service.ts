@@ -40,6 +40,7 @@ export class UserService {
 	 */
 	public async updateAccount(user: string): Promise<number> {
 		const response: HttpResponse<string> = await this.requestHandlerService.fetch("/admin/update-user", "PATCH", { body: user });
+		this.statusHandlerService.defaultStatusHandler(response.status);
 		return response.status;
 	}
 
@@ -51,6 +52,7 @@ export class UserService {
 	 */
 	public async deleteAccount(user: string): Promise<number> {
 		const response: HttpResponse<string> = await this.requestHandlerService.fetch("/admin/delete-account", "DELETE", { body: user });
+		this.statusHandlerService.defaultStatusHandler(response.status);
 		return response.status;
 	}
 
