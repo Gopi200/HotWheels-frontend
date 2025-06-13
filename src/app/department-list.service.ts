@@ -20,12 +20,10 @@ export class DepartmentListService {
 	 * @author Noah Benabdallah
 	 */
 	public async departmentListFetchrequest(): Promise<ResponseDepartmentData[]> {
-		const response: DepartmentListData[] = await firstValueFrom(
-			this.httpClient.get<DepartmentListData[]>(`http://localhost:3002/admin/department-list`, {
-				withCredentials: true
-			})
-		);
-		return response.map((departmentData) => {
+		const response: HttpResponse<DepartmentListData[]> = await this.requestHandlerService.fetch("/admin/department-list", "GET");
+		this.statusHandlerService.defaultStatusHandler(response.status);
+
+		return response.body!.map((departmentData) => {
 			return new ResponseDepartmentData(departmentData.name);
 		}); //De map itereert over het resultaat van response.
 	}
