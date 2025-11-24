@@ -1,3 +1,5 @@
+Dit project is DISCONTINUED.
+
 # front-end
 
 Dit is de front-end van het HotWheels project. Hier is nooit een production build van gemaakt.  
